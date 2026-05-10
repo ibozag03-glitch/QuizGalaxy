@@ -1,2 +1,9 @@
-QuizGalaxy_css_file
-QuizGalaxy_css_file
+
+/*-- Debut Formulaires CSS --*/
+.formulaire{
+    margin:auto; margin-top: 7%;
+    width: 555px;
+    border: 1px solid black;
+    overflow: hidden;
+}
+/*-- Fin Formulaires CSS --*/
