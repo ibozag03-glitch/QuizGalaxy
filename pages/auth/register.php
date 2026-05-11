@@ -2,6 +2,82 @@
 include "../../config/dataBase.php";
 session_start();
 
+function checkEmail(string $email){
+    if(preg_match('/^[a-zA-Z0-9._%+-]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/i',$email)){
+        return TRUE;
+    }else{
+        return FALSE;
+    }
+}
+
+function emailExist(string $email){
+    global $dataBaseConnection;
+
+    $emailExistSQL = mysqli_prepare($dataBaseConnection,
+    "SELECT email from utilisateur where email = ?");
+    mysqli_stmt_bind_param($emailExistSQL,'s',$email);
+    mysqli_stmt_execute($emailExistSQL);
+    $result = mysqli_stmt_get_result($emailExistSQL);
+    
+    $emailExist = mysqli_fetch_assoc($result);
+    
+    if($emailExist && $emailExist['email'] === $email){
+        return TRUE;
+    }else{
+        return FALSE;
+    }
+    
+}
+
+function checkPassword(string $mdp, string $mdp_Confirm){
+    global $message;
+
+    if(strlen($mdp) == 0 || strlen($mdp_Confirm) == 0){
+        return FALSE;
+    }elseif(strlen($mdp) < 8){
+        return FALSE;
+    }elseif($mdp !== $mdp_Confirm){
+        return FALSE;
+    }elseif(!(preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/i', $mdp))){
+        return FALSE;
+    }else{
+        return password_hash($mdp, PASSWORD_DEFAULT);
+    }
+}
+
+function UserInscription(string $nom, string $prenom, string $email, string $mdpHash, string $roleUtilisateur){
+    global $dataBaseConnection;
+
+    $inscriptionSQL = mysqli_prepare($dataBaseConnection,
+    "INSERT into utilisateur (nom, prenom, email, mdp, role_utilisateur) values (?,?,?,?,?)");
+    mysqli_stmt_bind_param($inscriptionSQL,'sssss',$nom, $prenom, $email, $mdpHash, $roleUtilisateur);
+    mysqli_stmt_execute($inscriptionSQL);
+
+    return TRUE;
+}
+
+function userInfo(string $email){
+    global $dataBaseConnection;
+
+    $userInscritSQL = mysqli_prepare($dataBaseConnection, "SELECT * from utilisateur where email = ?");
+    mysqli_stmt_bind_param($userInscritSQL,'s',$email);
+    mysqli_stmt_execute($userInscritSQL);
+    $userInscrit = mysqli_stmt_get_result($userInscritSQL);
+    $user = mysqli_fetch_assoc($userInscrit);
+
+    if($user){
+        $_SESSION['id_user'] = $user['id_utilisateur'];
+        $_SESSION['nom'] = $user['nom'];
+        $_SESSION['prenom'] = $user['prenom'];
+        $_SESSION['email'] = $user['email'];
+        $_SESSION['role'] = $user['role_utilisateur'];
+        $_SESSION['login'] = TRUE;
+        header('location: ../../index.php');
+        exit();
+    }
+}
+
+$message = '';
 if(isset($_POST['email']) && isset($_POST['mdp'])){
     $nom = $_POST["nom"];
     $prenom = $_POST["prenom"];
@@ -9,30 +85,23 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
     $mdp = $_POST["mdp"];
     $mdp_Confirm = $_POST["mdp_Confirm"];
     $roleUtilisateur = 'user';
-    $dateInscription = time();
 
-    if(strlen($mdp) < 8){
-        echo"Mot de passe trop court";
-    }elseif($mdp !== $mdp_Confirm){
-        echo"Mot de passe différent";
-    }else{
-        $mdpHash = password_hash($mdp, PASSWORD_DEFAULT);
-        
-        $inscriptionSQL = mysqli_prepare($dataBaseConnection,"INSERT into utilisateur (nom, prenom, email, mdp, role_utilisateur, date_inscription) 
-            values (?,?,?,?,?,?)");
-        mysqli_stmt_bind_param($inscriptionSQL,'sssssi',$nom, $prenom, $email, $mdpHash, $roleUtilisateur, $dateInscription);
-        $inscription = mysqli_stmt_execute($inscriptionSQL);
-        if($inscription){
-            $userInscrit = mysqli_stmt_get_result($inscriptionSQL);
-            $user = mysqli_fetch_assoc($userInscrit);
-
-            $_SESSION['nom'] = $user['nom'];
-            $_SESSION['prenom'] = $user['prenom'];
-            $_SESSION['email'] = $user['email'];
-            $_SESSION['role'] = $user['role_utilisateur'];
-            $_SESSION['login'] = TRUE;
+    if(checkEmail($email)){
+        if(emailExist($email)){
+            $message = "Email already exist";
+        }else{
+            $mdpHash = checkPassword($mdp,$mdp_Confirm);
+            if($mdpHash){
+                UserInscription($nom, $prenom, $email, $mdpHash, $roleUtilisateur);
+                userInfo($email);
+            }else{
+                $message = "Mot de passe incorrect";
+            }
         }
+    }else{
+        $message = "Email Invalide";
     }
+
 }
 
 ?>
@@ -47,16 +116,21 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
 <body>
 <?php include "../../includes/navbar.php"; ?>
     <div class="formulaire">
-        <form action="register.php" method="POST" class="form-control">
+        <form action="register.php" method="POST" class="form-control" novalidate>
             <h1 class="text-center my-3">Inscription</h1>
+
+            <?php if($message !== ''): ?>
+                <div class="alert alert-danger"><?php echo $message; ?></div>
+            <?php endif;?>
+
             <div class="row">
                 <div class="col">
                     <label for="nom" class="form-label">Nom</label><br>
-                    <input type="text" class="form-control" required id="nom" placeholder="Jean"><br>
+                    <input type="text" class="form-control" required name="nom" id="nom" placeholder="Jean"><br>
                 </div>
                 <div class="col">
                     <label for="prenom" class="form-label">Prenom</label><br>
-                    <input type="text" class="form-control" required id="prenom" placeholder="Dupont"><br>
+                    <input type="text" class="form-control" required name="prenom" id="prenom" placeholder="Dupont"><br>
                 </div>
             </div>
 
@@ -66,11 +140,11 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
             <div class="row">
                 <div class="col">
                     <label for="pwd" class="form-label">Mot de passe</label><br>
-                    <input type="password" class="form-control" aria-describedby="passwordHelpBlock" required name="mdp" id="pwd"><br>
+                    <input type="password" class="form-control" required name="mdp" id="pwd"><br>
                 </div>
                 <div class="col">
                     <label for="pwdConfirm" class="form-label">Confirmation mot de passe</label><br>
-                    <input type="password" class="form-control" aria-describedby="passwordHelpBlock" required name="mdp_Confirm" id="pwdConfirm"><br>
+                    <input type="password" class="form-control" required name="mdp_Confirm" id="pwdConfirm"><br>
                 </div>
                 <div class="form-text" id="passwordHelpBlock">
                     Your password must be 8-20 characters long, contain letters and numbers, and must not contain spaces, special characters, or emoji.
@@ -78,7 +152,7 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
             </div><br>
             
             <div class="col-8 m-auto">
-                <input type="radio"id="OK">
+                <input type="checkbox" required id="OK">
                 <label for="OK" class="form-label">J'accepte les termes et conditions d'utilisations</label>
                 <p class="ms-4">Vous avez déjà un compte ? <a href="login.php" class="text-decoration-none">Se connecter</a></p>
             </div>
