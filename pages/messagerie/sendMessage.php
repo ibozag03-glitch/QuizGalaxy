@@ -1,4 +1,0 @@
-Message_sending_file
-<?php
-include "../../config/dataBase.php";
-?>

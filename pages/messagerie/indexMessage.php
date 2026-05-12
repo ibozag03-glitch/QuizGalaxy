@@ -1,4 +1,0 @@
-Message_page_d'acceuil_file
-<?php
-include "../../config/dataBase.php";
-?>
