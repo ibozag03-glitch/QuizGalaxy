@@ -63,13 +63,16 @@ if (isset($_GET['delete'])) {
 }
 
 /* LISTE QUESTIONS */
-$result = mysqli_query($dataBaseConnection, "SELECT * FROM question");
+$sql = "SELECT * FROM question";
+$result = mysqli_query($dataBaseConnection, $sql);
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Edit Quiz</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Quiz</title>
     <link rel="stylesheet" href="../../assets/css/admin.css">
 </head>
 
@@ -79,8 +82,8 @@ $result = mysqli_query($dataBaseConnection, "SELECT * FROM question");
 
     <h2>Gestion des questions</h2>
 
-    <?php if ($message != "") { ?>
-        <p class="message"><?php echo $message; ?></p>
+    <?php if (!empty($message)) { ?>
+        <p class="message"><?php echo htmlspecialchars($message); ?></p>
     <?php } ?>
 
     <table class="table-admin">
@@ -94,10 +97,13 @@ $result = mysqli_query($dataBaseConnection, "SELECT * FROM question");
         <?php while ($row = mysqli_fetch_assoc($result)) { ?>
 
         <tr>
-            <td><?php echo $row['question']; ?></td>
-            <td><?php echo $row['theme']; ?></td>
+            <td><?php echo htmlspecialchars($row['question']); ?></td>
+            <td><?php echo htmlspecialchars($row['theme']); ?></td>
             <td>
-                <a href="?delete=<?php echo $row['id_question']; ?>">Supprimer</a>
+                <a href="?delete=<?php echo $row['id_question']; ?>"
+                   onclick="return confirm('Supprimer cette question ?')">
+                   Supprimer
+                </a>
             </td>
         </tr>
 

@@ -1,3 +1,12 @@
+
+/*-- Debut Formulaires CSS --*/
+.formulaire{
+    margin:auto; margin-top: 5%;
+    width: 555px;
+    border: 1px solid black;
+    overflow: hidden;
+}
+/*-- Fin Formulaires CSS --*/
 /* Global button style */
 
 button {

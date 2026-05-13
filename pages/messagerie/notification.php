@@ -1,4 +1,0 @@
-Message_notification
-<?php
-include "../../config/dataBase.php";
-?>

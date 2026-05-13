@@ -1,6 +1,7 @@
 <?php
 session_start();
 include("../../config/dataBase.php");
+global $dataBaseConnection;
 
 // vérification connexion
 if (!isset($_SESSION['id_utilisateur'])) {
@@ -84,35 +85,36 @@ mysqli_stmt_execute($stmtUpdate);
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Résultat</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-
 <body>
 
-<div class="result">
+    <div class="result">
 
-    <h2>Ton score : <?php echo $note; ?>/20</h2>
+        <h2>Ton score : <?php echo $note; ?>/20</h2>
 
-    <h3>Détails :</h3>
+        <h3>Détails :</h3>
 
-    <?php foreach ($details as $d) { ?>
+        <?php foreach ($details as $d) { ?>
 
-        <div class="box <?php echo $d['isCorrect'] ? 'ok' : 'bad'; ?>">
+            <div class="box <?php echo $d['isCorrect'] ? 'ok' : 'bad'; ?>">
 
-            <p><b><?php echo $d['question']; ?></b></p>
+                <p><b><?php echo $d['question']; ?></b></p>
 
-            <p>Ta réponse : <?php echo $d['text']; ?></p>
+                <p>Ta réponse : <?php echo $d['text']; ?></p>
 
-            <?php if (!$d['isCorrect']) { ?>
-                <p>Bonne réponse : <?php echo $d['correct_text']; ?></p>
-            <?php } ?>
+                <?php if (!$d['isCorrect']) { ?>
+                    <p>Bonne réponse : <?php echo $d['correct_text']; ?></p>
+                <?php } ?>
 
-        </div>
+            </div>
 
-    <?php } ?>
+        <?php } ?>
 
-</div>
+    </div>
 
 </body>
 </html>
