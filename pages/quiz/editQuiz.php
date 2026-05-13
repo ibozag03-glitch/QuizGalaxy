@@ -25,7 +25,7 @@ if (isset($_POST['update'])) {
 
     $sql = "UPDATE question 
             SET question=?, reponse1=?, reponse2=?, reponse3=?, reponse4=?, bonne_reponse=?, theme=?
-            WHERE id=?";
+            WHERE id_question=?";
 
     $stmt = mysqli_prepare($dataBaseConnection, $sql);
 
@@ -54,7 +54,7 @@ if (isset($_GET['delete'])) {
 
     $id = $_GET['delete'];
 
-    $sql = "DELETE FROM question WHERE id = ?";
+    $sql = "DELETE FROM question WHERE id_question = ?";
     $stmt = mysqli_prepare($dataBaseConnection, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id);
     mysqli_stmt_execute($stmt);
@@ -79,29 +79,29 @@ $result = mysqli_query($dataBaseConnection, "SELECT * FROM question");
 
     <div class="container">
 
-        <h2>Gestion des questions</h2>
+    <h2>Gestion des questions</h2>
 
-        <?php if ($message != "") { ?>
-            <p class="message"><?php echo $message; ?></p>
-        <?php } ?>
+    <?php if ($message != "") { ?>
+        <p class="message"><?php echo $message; ?></p>
+    <?php } ?>
 
-        <table class="table-admin">
+    <table class="table-admin">
 
-            <tr>
-                <th>Question</th>
-                <th>Thème</th>
-                <th>Actions</th>
-            </tr>
+        <tr>
+            <th>Question</th>
+            <th>Thème</th>
+            <th>Actions</th>
+        </tr>
 
-            <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+        <?php while ($row = mysqli_fetch_assoc($result)) { ?>
 
-            <tr>
-                <td><?php echo $row['question']; ?></td>
-                <td><?php echo $row['theme']; ?></td>
-                <td>
-                    <a href="?delete=<?php echo $row['id']; ?>">Supprimer</a>
-                </td>
-            </tr>
+        <tr>
+            <td><?php echo $row['question']; ?></td>
+            <td><?php echo $row['theme']; ?></td>
+            <td>
+                <a href="?delete=<?php echo $row['id_question']; ?>">Supprimer</a>
+            </td>
+        </tr>
 
             <?php } ?>
 

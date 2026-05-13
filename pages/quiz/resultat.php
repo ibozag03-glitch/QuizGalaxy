@@ -39,6 +39,7 @@ foreach ($_POST as $key => $value) {
     $bonne = $question['bonne_reponse'];
 
     $estCorrect = ($value == $bonne);
+    $estCorrect = $estCorrect ? 1 : 0;
 
     if ($estCorrect) {
         $score++;
