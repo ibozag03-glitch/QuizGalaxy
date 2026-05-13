@@ -124,7 +124,7 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
             <div>
                 <input type="checkbox" name="rememberMe" id="RbrMe">
                 <label for="RbrMe">Se souvenir de Moi</label>
-                <a href="" class="text-decoration-none float-end">Mot de passe oublié ?</a>
+                <a href="changePwd.php" class="text-decoration-none float-end">Mot de passe oublié ?</a>
             </div><br>
 
             <div class="text-center"><p>Vous n'avez pas de compte ? <a href="register.php" class="text-decoration-none">S'inscrire</a></p></div>
