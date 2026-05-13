@@ -61,7 +61,7 @@ function userInfo(string $email){
     $user = mysqli_fetch_assoc($userPresent);
 
     if($user){
-        $_SESSION['id_user'] = $user['id_utilisateur'];
+        $_SESSION['id_utilisateur'] = $user['id_utilisateur'];
         $_SESSION['nom'] = $user['nom'];
         $_SESSION['prenom'] = $user['prenom'];
         $_SESSION['email'] = $user['email'];

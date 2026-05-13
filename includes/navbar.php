@@ -22,7 +22,7 @@
                     <a class="nav-link" href="http://localhost/QuizGalaxy/pages/messagerie/indexMessage.php">Messagerie</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link" href="http://localhost/QuizGalaxy/pages/quiz/viewQuiz.php">Quiz</a>
+                    <a class="nav-link" href="http://localhost/QuizGalaxy/pages/quiz/startQuiz.php">Quiz</a>
                     </li>
                 </ul>
                 <form class="d-flex me-auto col-5" role="search">
