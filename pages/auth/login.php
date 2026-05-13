@@ -2,6 +2,10 @@
 include "../../config/dataBase.php";
 session_start();
 
+if(isset($_SESSION['login'])){
+    header("location: ../../index.php");
+}
+
 function checkEmail(string $email){
     if(preg_match('/^[a-zA-Z0-9._%+-]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/i',$email)){
         return TRUE;

@@ -2,6 +2,10 @@
 include "../../config/dataBase.php";
 session_start();
 
+if(isset($_SESSION['login'])){
+    header("location: ../../index.php");
+}
+
 function checkEmail(string $email){
     if(preg_match('/^[a-zA-Z0-9._%+-]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/i',$email)){
         return TRUE;
@@ -72,8 +76,6 @@ function userInfo(string $email){
         $_SESSION['email'] = $user['email'];
         $_SESSION['role'] = $user['role_utilisateur'];
         $_SESSION['login'] = TRUE;
-        header('location: ../../index.php');
-        exit();
     }
 }
 
@@ -94,6 +96,8 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
             if($mdpHash){
                 UserInscription($nom, $prenom, $email, $mdpHash, $roleUtilisateur);
                 userInfo($email);
+                header('location: ../../index.php');
+                exit();
             }else{
                 $message = "Mot de passe incorrect";
             }
