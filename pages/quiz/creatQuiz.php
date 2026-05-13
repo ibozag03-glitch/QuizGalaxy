@@ -52,54 +52,55 @@ if (isset($_POST['submit'])) {
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Créer une question</title>
     <link rel="stylesheet" href="../../assets/css/admin.css">
 </head>
-
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h2>Créer une question QCM</h2>
+        <h2>Créer une question QCM</h2>
 
-    <!-- message uniquement si existe -->
-    <?php if ($message != "") { ?>
-        <p class="message"><?php echo $message; ?></p>
-    <?php } ?>
+        <!-- message uniquement si existe -->
+        <?php if ($message != "") { ?>
+            <p class="message"><?php echo $message; ?></p>
+        <?php } ?>
 
-    <form method="POST">
+        <form method="POST">
 
-        <label>Question</label>
-        <input type="text" name="question" required>
+            <label>Question</label>
+            <input type="text" name="question" required>
 
-        <label>Réponse 1</label>
-        <input type="text" name="reponse1" required>
+            <label>Réponse 1</label>
+            <input type="text" name="reponse1" required>
 
-        <label>Réponse 2</label>
-        <input type="text" name="reponse2" required>
+            <label>Réponse 2</label>
+            <input type="text" name="reponse2" required>
 
-        <label>Réponse 3</label>
-        <input type="text" name="reponse3" required>
+            <label>Réponse 3</label>
+            <input type="text" name="reponse3" required>
 
-        <label>Réponse 4</label>
-        <input type="text" name="reponse4" required>
+            <label>Réponse 4</label>
+            <input type="text" name="reponse4" required>
 
-        <label>Bonne réponse (1 à 4)</label>
-        <input type="number" name="bonne_reponse" min="1" max="4" required>
+            <label>Bonne réponse (1 à 4)</label>
+            <input type="number" name="bonne_reponse" min="1" max="4" required>
 
-        <label>Thème</label>
-        <select name="theme" required>
-            <option value="maths">Maths</option>
-            <option value="culture">Culture générale</option>
-            <option value="science">Science</option>
-            <option value="sport">Sport</option>
-        </select>
+            <label>Thème</label>
+            <select name="theme" required>
+                <option value="maths">Maths</option>
+                <option value="culture">Culture générale</option>
+                <option value="science">Science</option>
+                <option value="sport">Sport</option>
+            </select>
 
-        <button type="submit" name="submit">Ajouter la question</button>
+            <button type="submit" name="submit">Ajouter la question</button>
 
-    </form>
+        </form>
 
-</div>
+    </div>
 
 </body>
 </html>

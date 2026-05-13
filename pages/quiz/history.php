@@ -31,57 +31,58 @@ $nb = 0;
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Historique</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-
 <body>
 
-<div class="history">
+    <div class="history">
 
-    <h2>Mon historique de quiz</h2>
+        <h2>Mon historique de quiz</h2>
 
-    <table class="history-table">
-
-        <tr>
-            <th>Date</th>
-            <th>Score</th>
-        </tr>
-
-        <?php if (mysqli_num_rows($result) > 0) { ?>
-
-            <?php while ($row = mysqli_fetch_assoc($result)) { 
-                $total += $row['score'];
-                $nb++;
-            ?>
+        <table class="history-table">
 
             <tr>
-                <td><?php echo $row['date_debut']; ?></td>
-                <td><?php echo $row['score']; ?>/20</td>
+                <th>Date</th>
+                <th>Score</th>
             </tr>
+
+            <?php if (mysqli_num_rows($result) > 0) { ?>
+
+                <?php while ($row = mysqli_fetch_assoc($result)) { 
+                    $total += $row['score'];
+                    $nb++;
+                ?>
+
+                <tr>
+                    <td><?php echo $row['date_debut']; ?></td>
+                    <td><?php echo $row['score']; ?>/20</td>
+                </tr>
+
+                <?php } ?>
+
+            <?php } else { ?>
+
+                <tr>
+                    <td colspan="2">Aucun quiz effectué</td>
+                </tr>
 
             <?php } ?>
 
-        <?php } else { ?>
+        </table>
 
-            <tr>
-                <td colspan="2">Aucun quiz effectué</td>
-            </tr>
+        <br>
 
-        <?php } ?>
+        <h3>
+            Moyenne :
+            <?php 
+                echo ($nb > 0) ? round($total / $nb, 2) : "0";
+            ?> /20
+        </h3>
 
-    </table>
-
-    <br>
-
-    <h3>
-        Moyenne :
-        <?php 
-            echo ($nb > 0) ? round($total / $nb, 2) : "0";
-        ?> /20
-    </h3>
-
-</div>
+    </div>
 
 </body>
 </html>
