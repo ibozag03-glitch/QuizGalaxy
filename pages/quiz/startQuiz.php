@@ -75,22 +75,22 @@ foreach ($questions as $q) {
     <p><?php echo $index . ". " . $q['question']; ?></p>
 
     <label>
-        <input type="radio" name="q<?php echo $q['id']; ?>" value="1">
+        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="1">
         <?php echo $q['reponse1']; ?>
     </label><br>
 
     <label>
-        <input type="radio" name="q<?php echo $q['id']; ?>" value="2">
+        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="2">
         <?php echo $q['reponse2']; ?>
     </label><br>
 
     <label>
-        <input type="radio" name="q<?php echo $q['id']; ?>" value="3">
+        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="3">
         <?php echo $q['reponse3']; ?>
     </label><br>
 
     <label>
-        <input type="radio" name="q<?php echo $q['id']; ?>" value="4">
+        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="4">
         <?php echo $q['reponse4']; ?>
     </label><br>
 

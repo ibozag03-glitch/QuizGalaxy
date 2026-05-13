@@ -24,7 +24,7 @@ if (isset($_POST['update'])) {
 
     $sql = "UPDATE question 
             SET question=?, reponse1=?, reponse2=?, reponse3=?, reponse4=?, bonne_reponse=?, theme=?
-            WHERE id=?";
+            WHERE id_question=?";
 
     $stmt = mysqli_prepare($dataBaseConnection, $sql);
 
@@ -53,7 +53,7 @@ if (isset($_GET['delete'])) {
 
     $id = $_GET['delete'];
 
-    $sql = "DELETE FROM question WHERE id = ?";
+    $sql = "DELETE FROM question WHERE id_question = ?";
     $stmt = mysqli_prepare($dataBaseConnection, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id);
     mysqli_stmt_execute($stmt);
@@ -97,7 +97,7 @@ $result = mysqli_query($dataBaseConnection, "SELECT * FROM question");
             <td><?php echo $row['question']; ?></td>
             <td><?php echo $row['theme']; ?></td>
             <td>
-                <a href="?delete=<?php echo $row['id']; ?>">Supprimer</a>
+                <a href="?delete=<?php echo $row['id_question']; ?>">Supprimer</a>
             </td>
         </tr>
 

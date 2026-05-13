@@ -25,7 +25,7 @@ foreach ($_POST as $key => $value) {
     $id_question = str_replace("q", "", $key);
 
     // récupération question (sécurisé)
-    $sql = "SELECT * FROM question WHERE id = ?";
+    $sql = "SELECT * FROM question WHERE id_question = ?";
     $stmt = mysqli_prepare($dataBaseConnection, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id_question);
     mysqli_stmt_execute($stmt);
@@ -38,6 +38,7 @@ foreach ($_POST as $key => $value) {
     $bonne = $question['bonne_reponse'];
 
     $estCorrect = ($value == $bonne);
+    $estCorrect = $estCorrect ? 1 : 0;
 
     if ($estCorrect) {
         $score++;
