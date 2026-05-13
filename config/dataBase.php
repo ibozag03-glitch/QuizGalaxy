@@ -1,7 +1,7 @@
 <?php
 $host = 'localhost';
 $dataBaseUsername = 'root';
-$dataBasePassword = 'root';
+$dataBasePassword = '';
 $dataBaseName = 'QuizGalaxy';
 $dataBaseConnection = mysqli_connect($host, $dataBaseUsername, $dataBasePassword, $dataBaseName);
 if(!$dataBaseConnection){
