@@ -1,6 +1,7 @@
 <?php
 session_start();
 include("../../config/dataBase.php");
+global $dataBaseConnection;
 
 // sécurité login
 if (!isset($_SESSION['id_utilisateur'])) {

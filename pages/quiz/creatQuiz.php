@@ -1,6 +1,7 @@
 <?php
 session_start();
 include("../../config/dataBase.php");
+global $dataBaseConnection;
 
 // sécurité admin
 if (!isset($_SESSION['role']) || $_SESSION['role'] != "admin") {

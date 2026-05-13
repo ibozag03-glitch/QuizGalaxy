@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once("../../config/dataBase.php");
+global $dataBaseConnection;
 
 // On précise que la réponse sera en JSON (important pour le JS côté front)
 header('Content-Type: application/json');
