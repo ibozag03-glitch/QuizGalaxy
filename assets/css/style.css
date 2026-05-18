@@ -41,7 +41,7 @@ button:hover {
 
 /* Anti-cheat alert */
 
-.alert {
+/* .alert {
     position: fixed;
     top: 60px;
     right: 15px;
@@ -51,7 +51,7 @@ button:hover {
     border-radius: 8px;
     display: none;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
+} */
 
 
 /* Quiz question card */
