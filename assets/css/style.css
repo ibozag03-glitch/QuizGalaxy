@@ -7,6 +7,60 @@
     overflow: hidden;
 }
 /*-- Fin Formulaires CSS --*/
+
+/*-- Debut Page d'accueil CSS --*/
+
+/* .hoverElements{
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    box-shadow: 0rem 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+.hoverElements:hover {
+    transform: translateY(-5px);
+    box-shadow: 0rem 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    background-color: #f8f9fa;
+} */
+
+.homeInfo{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    margin: auto;
+}
+.homeInfo span{
+    border-radius: 15px;
+    height: 180px;
+    text-align: center;
+}
+
+.homeCategories{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    margin: auto;
+}
+.homeCategories .Element{
+    border-radius: 15px;
+    /* height: 180px; */
+    padding: auto;
+    animation: loop 30s linear infinite alternate;
+}
+.homeCategories:hover {
+    animation-play-state: paused;
+}
+
+
+/*-- CSS pour Animations --*/
+@keyframes loop{
+    0%{ transform: translateX(9%); }
+    100%{ transform:translateX(-500%);}
+    
+}
+/*-- Fin CSS Animations --*/
+
+/*-- Fin Page d'accueil CSS --*/
+
 /* Global button style */
 
 button {
