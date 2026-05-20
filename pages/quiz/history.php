@@ -1,7 +1,6 @@
 <?php
 session_start();
 include("../../config/dataBase.php");
-global $dataBaseConnection;
 
 // vérification connexion
 if (!isset($_SESSION['id_utilisateur'])) {
@@ -36,53 +35,54 @@ $nb = 0;
     <title>Historique</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
+
 <body>
 
-    <div class="history">
+<div class="history">
 
-        <h2>Mon historique de quiz</h2>
+    <h2>Mon historique de quiz</h2>
 
-        <table class="history-table">
+    <table class="history-table">
+
+        <tr>
+            <th>Date</th>
+            <th>Score</th>
+        </tr>
+
+        <?php if (mysqli_num_rows($result) > 0) { ?>
+
+            <?php while ($row = mysqli_fetch_assoc($result)) { 
+                $total += $row['score'];
+                $nb++;
+            ?>
 
             <tr>
-                <th>Date</th>
-                <th>Score</th>
+                <td><?php echo htmlspecialchars($row['date_debut']); ?></td>
+                <td><?php echo htmlspecialchars($row['score']); ?>/20</td>
             </tr>
-
-            <?php if (mysqli_num_rows($result) > 0) { ?>
-
-                <?php while ($row = mysqli_fetch_assoc($result)) { 
-                    $total += $row['score'];
-                    $nb++;
-                ?>
-
-                <tr>
-                    <td><?php echo $row['date_debut']; ?></td>
-                    <td><?php echo $row['score']; ?>/20</td>
-                </tr>
-
-                <?php } ?>
-
-            <?php } else { ?>
-
-                <tr>
-                    <td colspan="2">Aucun quiz effectué</td>
-                </tr>
 
             <?php } ?>
 
-        </table>
+        <?php } else { ?>
 
-        <br>
+            <tr>
+                <td colspan="2">Aucun quiz effectué</td>
+            </tr>
 
-        <h3>
-            Moyenne :
-            <?php 
-                echo ($nb > 0) ? round($total / $nb, 2) : "0";
-            ?> /20
-        </h3>
+        <?php } ?>
 
-    </div>
+    </table>
+
+    <br>
+
+    <h3>
+        Moyenne :
+        <?php 
+            echo ($nb > 0) ? round($total / $nb, 2) : "0";
+        ?> /20
+    </h3>
+
+</div>
 
 </body>
 </html>

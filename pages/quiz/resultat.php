@@ -60,7 +60,7 @@ foreach ($_POST as $key => $value) {
                VALUES (?, ?, ?, ?)";
 
     $stmtRep = mysqli_prepare($dataBaseConnection, $sqlRep);
-    mysqli_stmt_bind_param($stmtRep, "iiis", $id_tentative, $id_question, $value, $estCorrect);
+    mysqli_stmt_bind_param($stmtRep, "iiii", $id_tentative, $id_question, $value, $estCorrect);
 
     mysqli_stmt_execute($stmtRep);
 }
