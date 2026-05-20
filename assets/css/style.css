@@ -202,3 +202,50 @@ button:hover {
 }
 
 
+/* ViewQUIZ */
+
+.vue-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f0f0f;
+}
+
+.vue-box {
+    background-color: #1c1c1c;
+    padding: 30px;
+    border-radius: 12px;
+    width: 60%;
+    text-align: center;
+    color: white;
+}
+
+.vue-box h1 {
+    margin-bottom: 20px;
+}
+
+.vue-theme {
+    color: #00c3ff;
+    font-weight: bold;
+}
+
+.vue-box p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.vue-btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background-color: #00c3ff;
+    border: none;
+    color: black;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.vue-btn:hover {
+    background-color: #00a3d1;
+}

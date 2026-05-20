@@ -14,7 +14,7 @@ $message = "";
 /* MODIFICATION QUESTION */
 if (isset($_POST['update'])) {
 
-    $id = $_POST['id'];
+    $id_question = $_POST['id_question'];
     $question = $_POST['question'];
     $r1 = $_POST['reponse1'];
     $r2 = $_POST['reponse2'];
@@ -31,7 +31,7 @@ if (isset($_POST['update'])) {
 
     mysqli_stmt_bind_param(
         $stmt,
-        "sssssssi",
+        "ssssssii",
         $question,
         $r1,
         $r2,
@@ -39,7 +39,7 @@ if (isset($_POST['update'])) {
         $r4,
         $bonne,
         $theme,
-        $id
+        $id_question
     );
 
     if (mysqli_stmt_execute($stmt)) {
@@ -52,11 +52,11 @@ if (isset($_POST['update'])) {
 /* SUPPRESSION QUESTION */
 if (isset($_GET['delete'])) {
 
-    $id = $_GET['delete'];
+    $id_question = $_GET['delete'];
 
     $sql = "DELETE FROM question WHERE id_question = ?";
     $stmt = mysqli_prepare($dataBaseConnection, $sql);
-    mysqli_stmt_bind_param($stmt, "i", $id);
+    mysqli_stmt_bind_param($stmt, "i", $id_question);
     mysqli_stmt_execute($stmt);
 
     header("Location: editQuiz.php");
@@ -76,7 +76,6 @@ $result = mysqli_query($dataBaseConnection, $sql);
     <title>Gestion Quiz</title>
     <link rel="stylesheet" href="../../assets/css/admin.css">
 </head>
-
 <body>
 
 <div class="container">
