@@ -1,12 +1,13 @@
 <?php
 session_start();
 include("../../config/dataBase.php");
+global $dataBaseConnection;
 
 // sécurité login
 if (!isset($_SESSION['id_utilisateur'])) {
-    header("Location: ../auth/login.php");
-    exit();
-}
+     header("Location: ../auth/login.php");
+     exit();
+ }
 
 $id_user = $_SESSION['id_utilisateur'];
 

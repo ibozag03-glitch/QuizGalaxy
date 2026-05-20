@@ -82,7 +82,7 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
                 header('location: ../../index.php');
                 exit();
             }else{
-                $message = "Ce compte n'existe pas. Veuillez vous inscrire.";
+                $message = "Email ou mot de passe incorrect";
             }
         }else{
             $message = "Mot de passe invalide";
@@ -100,9 +100,7 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="http://localhost/QuizGalaxy/assets/css/style.css">
+    <?php include "../../includes/header.php" ?>
     <title>QuizGalaxy • Connexion</title>
 </head>
 <body>
@@ -110,8 +108,8 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
     <div class="formulaire">
         <form action="login.php" method="POST" class="form-control">
             <h1 class="text-center my-3">Connexion</h1>
-            
-            <?php if($message !== ''): ?>
+
+            <?php if($message !== ''):?>
                 <div class="alert alert-danger"><?php echo $message; ?></div>
             <?php endif;?>
 

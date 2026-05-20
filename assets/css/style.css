@@ -7,6 +7,60 @@
     overflow: hidden;
 }
 /*-- Fin Formulaires CSS --*/
+
+/*-- Debut Page d'accueil CSS --*/
+
+/* .hoverElements{
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    box-shadow: 0rem 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+.hoverElements:hover {
+    transform: translateY(-5px);
+    box-shadow: 0rem 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    background-color: #f8f9fa;
+} */
+
+.homeInfo{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    margin: auto;
+}
+.homeInfo span{
+    border-radius: 15px;
+    height: 180px;
+    text-align: center;
+}
+
+.homeCategories{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    margin: auto;
+}
+.homeCategories .Element{
+    border-radius: 15px;
+    /* height: 180px; */
+    padding: auto;
+    animation: loop 30s linear infinite alternate;
+}
+.homeCategories:hover {
+    animation-play-state: paused;
+}
+
+
+/*-- CSS pour Animations --*/
+@keyframes loop{
+    0%{ transform: translateX(9%); }
+    100%{ transform:translateX(-500%);}
+    
+}
+/*-- Fin CSS Animations --*/
+
+/*-- Fin Page d'accueil CSS --*/
+
 /* Global button style */
 
 button {
@@ -41,7 +95,7 @@ button:hover {
 
 /* Anti-cheat alert */
 
-.alert {
+/* .alert {
     position: fixed;
     top: 60px;
     right: 15px;
@@ -51,7 +105,7 @@ button:hover {
     border-radius: 8px;
     display: none;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
+} */
 
 
 /* Quiz question card */
@@ -148,3 +202,50 @@ button:hover {
 }
 
 
+/* ViewQUIZ */
+
+.vue-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f0f0f;
+}
+
+.vue-box {
+    background-color: #1c1c1c;
+    padding: 30px;
+    border-radius: 12px;
+    width: 60%;
+    text-align: center;
+    color: white;
+}
+
+.vue-box h1 {
+    margin-bottom: 20px;
+}
+
+.vue-theme {
+    color: #00c3ff;
+    font-weight: bold;
+}
+
+.vue-box p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.vue-btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background-color: #00c3ff;
+    border: none;
+    color: black;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.vue-btn:hover {
+    background-color: #00a3d1;
+}

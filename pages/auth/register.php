@@ -98,7 +98,7 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
                 userInfo($email);
                 header('location: ../../index.php');
                 exit();
-            }else{
+            }elseif($mdpHash == FALSE){
                 $message = "Mot de passe incorrect";
             }
         }
@@ -115,9 +115,7 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="http://localhost/QuizGalaxy/assets/css/style.css">
+    <?php include "../../includes/header.php" ?>
     <title>QuizGalaxy • Inscription</title>
 </head>
 <body>
@@ -125,8 +123,8 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
         <form action="register.php" method="POST" class="form-control">
             <h1 class="text-center my-3">Inscription</h1>
 
-            <?php if($message !== ''): ?>
-                <div class="alert alert-danger"><?php echo $message; ?></div>
+            <?php if($message !== ''): //   var_dump($message); ?>
+                <div class="alert alert-danger"><p><?php echo $message; ?></p></div>
             <?php endif;?>
 
             <div class="row">
@@ -165,6 +163,6 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
             <input type="submit" class="btn btn-outline-success col-6 m-auto d-grid my-3" value="Enregister">
         </form>
     </div>
-
+    <!-- <script src='../../assets/js/app.js' ></script> -->
 </body>
 </html>
