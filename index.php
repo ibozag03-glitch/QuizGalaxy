@@ -1,9 +1,22 @@
 <?php
 include "config/dataBase.php";
+
 session_start();
 
 $login = $_SESSION["login"];
 $userPrenom = $_SESSION["prenom"];
+
+function recupTheme(){
+    global $dataBaseConnection;
+
+    $recupThemeSQL = mysqli_prepare($dataBaseConnection,"SELECT distinct theme from question order by id_question asc limit 6");
+    mysqli_stmt_execute($recupThemeSQL);
+    $recupTheme = mysqli_stmt_get_result($recupThemeSQL);
+    return mysqli_fetch_all($recupTheme, MYSQLI_ASSOC);
+}
+
+$theme = recupTheme();
+var_dump($theme);
 
 ?>
 
@@ -41,11 +54,11 @@ $userPrenom = $_SESSION["prenom"];
         
         <!-- Quiz d'essaie -->
         <section class="row border col-9 m-auto">
-            <?php for($i = 0; $i < 6; $i++): ?>
+            <?php foreach($theme as $themes): ?>
             <div class="col-md-6 col-lg-4 mb-3">
                 <div class="card shadow-lg h-100">
                     <div class="card-header">
-                        THEME
+                        <?php echo $themes["theme"]; ?>
                     </div>
                     <div class="card-body">
                         <p>Teste tes connaissances en "theme" et vois jusqu'où tu peux aller</p>
@@ -56,7 +69,7 @@ $userPrenom = $_SESSION["prenom"];
                     </div>
                 </div>
             </div>
-            <?php endfor; ?>
+            <?php endforeach; ?>
         </section>
         
         <!-- Presentation Quiz catégoire -->
