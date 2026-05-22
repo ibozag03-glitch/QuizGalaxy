@@ -1,6 +1,7 @@
 <?php
 session_start();
 include("../../config/dataBase.php");
+global $dataBaseConnection;
 
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     header("Location: ../../index.php");

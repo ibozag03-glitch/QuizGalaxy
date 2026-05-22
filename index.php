@@ -1,6 +1,10 @@
 <?php
 include "config/dataBase.php";
 session_start();
+
+$login = $_SESSION["login"];
+$userPrenom = $_SESSION["prenom"];
+
 ?>
 
 <!DOCTYPE html>
@@ -15,30 +19,47 @@ session_start();
     <?php include "includes/navbar.php"; ?>
 
     <div class="container border">
+
+        <!-- Presentation QG -->
         <section class="d-grid border col-9 m-auto p-3">
-            <h3 class="ms-5">Bonjour "User"</h3>
-            <div class="border border-dark overflow-hidden m-auto text-center col-3">
+            <h3 class="ms-5">Bonjour "<?php echo $userPrenom ?? "User" ?>"</h3>
+            <div class="border border-dark overflow-hidden m-auto text-center col-8 p-3">
                 <img src="" alt="LogoQG">
                 <h5>QuizGalaxy</h5>
-            </div>
-            <p class="m-auto">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-        </section>
-        <section class="d-grid border col-9 m-auto p-3">
-            <div class="border border-dark overflow-hidden hoverElements m-auto p-5 text-center col-7">
-                <h5 class="mt-3">Prêt à tester vos connaissances ?</h5>
-                <p class="mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                <a href="" class="btn btn-primary text-decoration-none">Commencer Un Quiz</a>
-                <a href="" class="btn btn-outline-white">Découvrire les catégories</a>
-            </div>
-        </section>
-        <section class="d-grid border col-9 m-auto p-3">
-            <div class="border border-dark homeInfo gap-3">
-                <span class="col border">Elements</span>
-                <span class="col border">Elements</span>
-                <span class="col border">Elements</span>
-                <span class="col border">Elements</span>
+                <p class="m-auto">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p><br>
+                <?php if($login): ?>
+                    <h5>Prêt à tester vos connaissances ?</h5>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                    <a href="pages/quiz/indexQuiz.php" class="btn btn-primary text-decoration-none">Commencer un Quiz</a>
+                    <a href="pages/quiz/catgorieQuiz.php" class="btn btn-secondary">Découvrire les catégories</a>
+                <?php else: ?>
+                    <a href="pages/auth/register.php" class="btn btn-success">S'inscrire</a>
+                    <a href="pages/auth/login.php" class="btn btn-primary">Se connecter</a>
+                <?php endif; ?>
             </div>
         </section>
+        
+        <!-- Quiz d'essaie -->
+        <section class="row border col-9 m-auto">
+            <?php for($i = 0; $i < 6; $i++): ?>
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card shadow-lg h-100">
+                    <div class="card-header">
+                        THEME
+                    </div>
+                    <div class="card-body">
+                        <p>Teste tes connaissances en "theme" et vois jusqu'où tu peux aller</p>
+                    </div>
+                    <div class="card-footer bg-white border-top">
+                        <a href="pages/quiz/viewQuiz.php" class="btn btn-primary btn-sm float-start">Commencer le quiz</a>
+                        <a href="pages/user/mes-favoris.php" class="btn btn-danger btn-sm float-end"><i class="fa-regular fa-heart"></i></a>
+                    </div>
+                </div>
+            </div>
+            <?php endfor; ?>
+        </section>
+        
+        <!-- Presentation Quiz catégoire -->
         <section class="d-grid border col-9 m-auto p-3">
             <span class="m-auto text-center">
                 <h5 class="mt-3">Explorez nos catégories</h5>
