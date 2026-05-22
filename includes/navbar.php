@@ -1,4 +1,3 @@
-
 <nav class="navbar navbar-expand-lg sticky-top bg-body-tertiary">
     <div class="container">
         <a class="navbar-brand" href="#">QuizGalaxy</a>
@@ -32,6 +31,9 @@
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="http://localhost/QuizGalaxy/pages/user/profil.php">Profil</a></li>
                         <li><a class="dropdown-item" href="http://localhost/QuizGalaxy/pages/user/mes-favoris.php">Quiz Favoris</a></li>
+                            <?php if($_SESSION['role'] == 'admin'): ?>
+                        <li><a class="dropdown-item" href ="http://localhost/QuizGalaxy/pages/admin/dasboard.php">Dashboard</a></li>
+                            <?php endif; ?>
                         <li><a class="dropdown-item" href="http://localhost/QuizGalaxy/pages/auth/logout.php">Déconnexion</a></li>
                     </ul>
                         <?php else:  echo "Compte"; ?>
