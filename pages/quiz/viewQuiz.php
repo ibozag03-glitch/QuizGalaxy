@@ -70,7 +70,7 @@ if ($theme == '') {
 </div>
 
 <!-- JS -->
-<script src="../../assets/js/vueQuiz.js"></script>
+<script src="../../assets/js/quiz.js"></script>
 
 </body>
 </html>
