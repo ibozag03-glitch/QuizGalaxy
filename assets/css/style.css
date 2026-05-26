@@ -171,35 +171,107 @@ button:hover {
 }
 
 
-/* History page */
+/* HISTORY PAGE */
 
-.history {
-    text-align: center;
-    margin-top: 40px;
-    font-family: Arial;
+.history-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
 }
 
-.history-table {
-    margin: auto;
+/* Conteneur principal */
+.history-page .history {
+    width: 80%;
+    max-width: 900px;
+
+    margin: 80px auto 40px auto;
+
+    background: #ffffff;
+
+    padding: 40px;
+    border-radius: 20px;
+
+    box-shadow: 0px 15px 35px rgba(0,0,0,0.20);
+
+    text-align: center;
+
+    animation: fadeIn 0.8s ease;
+}
+
+/* Titre */
+.history-page h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Tableau */
+.history-page .history-table {
+    width: 100%;
     border-collapse: collapse;
-    width: 70%;
-    background-color: white;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    border-radius: 10px;
+    margin-top: 20px;
+
+    border-radius: 12px;
     overflow: hidden;
 }
 
-.history-table th,
-.history-table td {
-    padding: 12px;
-    border-bottom: 1px solid #eee;
+/* Cellules */
+.history-page .history-table th,
+.history-page .history-table td {
+    padding: 14px;
     text-align: center;
 }
 
-.history-table th {
-    background-color: #f3f4f6;
+/* Header tableau */
+.history-page .history-table th {
+    background: #f3f4f6;
+    color: #333;
 }
 
+/* Lignes */
+.history-page .history-table tr {
+    border-bottom: 1px solid #eee;
+}
+
+/* Hover */
+.history-page .history-table tr:hover {
+    background: #f8f9ff;
+}
+
+/* Texte moyenne */
+.history-page h3 {
+    margin-top: 20px;
+    color: #444;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .history-page .history {
+        width: 95%;
+        padding: 25px;
+    }
+
+}
 
 /* ViewQUIZ */
 
@@ -258,10 +330,6 @@ button:hover {
 
     min-height:100vh;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
     font-family:Arial, Helvetica, sans-serif;
 
     background:linear-gradient(
@@ -275,25 +343,25 @@ button:hover {
 
 /* Conteneur principal */
 
-.categorie-page .categorie-container{
+.categorie-container{
 
     width:100%;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    text-align:center;
 
-    padding:20px;
+    padding:80px 20px;
 
 }
 
 
 /* Carte principale */
 
-.categorie-page .categorie-box{
+.categorie-box{
 
     width:420px;
     max-width:90%;
+
+    margin:0 auto;
 
     background:#ffffff;
 
@@ -313,7 +381,7 @@ button:hover {
 
 /* Titre */
 
-.categorie-page .categorie-box h1{
+.categorie-box h1{
 
     color:#333;
 
@@ -326,7 +394,7 @@ button:hover {
 
 /* Texte */
 
-.categorie-page .categorie-box p{
+.categorie-box p{
 
     color:#666;
 
@@ -341,7 +409,7 @@ button:hover {
 
 /* Menu déroulant */
 
-.categorie-page .categorie-box select{
+.categorie-box select{
 
     width:100%;
 
@@ -364,14 +432,14 @@ button:hover {
 }
 
 
-.categorie-page .categorie-box select:hover{
+.categorie-box select:hover{
 
     background:#ebebeb;
 
 }
 
 
-.categorie-page .categorie-box select:focus{
+.categorie-box select:focus{
 
     border:2px solid #667eea;
 
@@ -380,7 +448,7 @@ button:hover {
 
 /* Bouton */
 
-.categorie-page .categorie-box button{
+.categorie-box button{
 
     width:100%;
 
@@ -413,7 +481,7 @@ button:hover {
 
 /* Animation bouton */
 
-.categorie-page .categorie-box button:hover{
+.categorie-box button:hover{
 
     transform:translateY(-4px);
 
@@ -423,7 +491,7 @@ button:hover {
 }
 
 
-.categorie-page .categorie-box button:active{
+.categorie-box button:active{
 
     transform:scale(0.98);
 
@@ -435,19 +503,13 @@ button:hover {
 @keyframes fadeIn{
 
     from{
-
         opacity:0;
-
         transform:translateY(30px);
-
     }
 
     to{
-
         opacity:1;
-
         transform:translateY(0);
-
     }
 
 }
@@ -457,15 +519,14 @@ button:hover {
 
 @media(max-width:768px){
 
-.categorie-page .categorie-box{
+.categorie-box{
 
     width:90%;
-
     padding:30px;
 
 }
 
-.categorie-page .categorie-box h1{
+.categorie-box h1{
 
     font-size:24px;
 

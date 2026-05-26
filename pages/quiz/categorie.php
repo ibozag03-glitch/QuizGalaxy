@@ -35,8 +35,8 @@ while($row = mysqli_fetch_assoc($result)){
 
 </head>
 
-<body>
-
+<body class="categorie-page">
+<?php include("../../includes/navbar.php"); ?>
 <div class="categorie-container">
 
 <div class="categorie-box">
@@ -85,6 +85,6 @@ Continuer
 
 </div>
 
-</body>
+<body class="categorie-page">
 
 </html>
