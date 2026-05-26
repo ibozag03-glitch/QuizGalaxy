@@ -11,7 +11,7 @@ if(isset($_SESSION['login'])){
 function recupTheme(){
     global $dataBaseConnection;
 
-    $recupThemeSQL = mysqli_prepare($dataBaseConnection,"SELECT distinct theme from question order by id_question asc limit 6");
+    $recupThemeSQL = mysqli_prepare($dataBaseConnection,"SELECT distinct theme, id_question from question order by RAND() asc limit 6");
     mysqli_stmt_execute($recupThemeSQL);
     $recupTheme = mysqli_stmt_get_result($recupThemeSQL);
     return mysqli_fetch_all($recupTheme, MYSQLI_ASSOC);
@@ -66,7 +66,13 @@ $theme = recupTheme();
                     </div>
                     <div class="card-footer bg-white border-top">
                         <a href="pages/quiz/viewQuiz.php?theme=<?php echo $themes["theme"]; ?>" class="btn btn-primary btn-sm float-start">Commencer le quiz</a>
-                        <a href="pages/user/mes-favoris.php" class="btn btn-danger btn-sm float-end"><i class="fa-regular fa-heart"></i></a>
+                        
+                        <form action="pages/user/mes-favoris.php" method="POST">
+                            <input type="hidden" name="id_question" value="<?php echo $themes['id_question']; ?>">
+                            <button class="btn btn-danger btn-sm float-end favoris-badge" type="submit" id="favoris-<?php echo ""; ?>">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
