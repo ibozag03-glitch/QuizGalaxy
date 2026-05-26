@@ -98,11 +98,11 @@ $result = mysqli_query($dataBaseConnection, $sql);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestion Quiz</title>
-    <link rel="stylesheet" href="../../assets/css/admin.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 
-<body>
-
+<body class="admin-page edit-page">
+<?php include("../../includes/navbar.php"); ?>
 <div class="container">
 
     <h2>Gestion des questions</h2>
@@ -192,5 +192,5 @@ $result = mysqli_query($dataBaseConnection, $sql);
 
 </div>
 
-</body>
+<body class="admin-page edit-page">
 </html>

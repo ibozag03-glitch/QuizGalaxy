@@ -92,8 +92,8 @@ mysqli_stmt_execute($stmtUpdate);
     <title>Résultat</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-<body>
-
+<body class="result-page">
+<?php include("../../includes/navbar.php"); ?>
     <div class="result">
 
         <h2>Ton score : <?php echo $note; ?>/20</h2>
@@ -118,5 +118,5 @@ mysqli_stmt_execute($stmtUpdate);
 
     </div>
 
-</body>
+<body class="result-page">
 </html>

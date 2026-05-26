@@ -55,10 +55,10 @@ if (isset($_POST['submit'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Créer une question</title>
-    <link rel="stylesheet" href="../../assets/css/admin.css">
+    <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-<body>
-
+<body class="admin-page create-page">
+<?php include("../../includes/navbar.php"); ?>
     <div class="container">
 
         <h2>Créer une question QCM</h2>
@@ -102,5 +102,5 @@ if (isset($_POST['submit'])) {
 
     </div>
 
-</body>
+<body class="admin-page create-page">
 </html>

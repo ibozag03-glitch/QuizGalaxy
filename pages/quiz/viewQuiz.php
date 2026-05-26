@@ -34,8 +34,8 @@ if ($theme == '') {
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 
-<body>
-
+<body class="view-page">
+<?php include("../../includes/navbar.php"); ?>
 <div class="vue-container">
 
     <div class="vue-box">
@@ -74,5 +74,5 @@ if ($theme == '') {
 <!-- JS -->
 <script src="../../assets/js/quiz.js"></script>
 
-</body>
+<body class="view-page">
 </html>
