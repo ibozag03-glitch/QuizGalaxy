@@ -1,51 +1,26 @@
 <?php
+include "../../config/dataBase.php";
+?>
+<?php
 session_start();
-include("../../config/dataBase.php");
-global $dataBaseConnection;
 
-// sécurité login
+/* sécurité login */
+
 if (!isset($_SESSION['id_utilisateur'])) {
-     header("Location: ../auth/login.php");
-     exit();
- }
+    header("Location: ../auth/login.php");
+    exit();
+}
 
-$id_user = $_SESSION['id_utilisateur'];
+/* récupération du thème */
 
-/* récupération thème */
 $theme = $_GET['theme'] ?? '';
+
+/* sécurité simple */
 
 if ($theme == '') {
     header("Location: categorie.php");
     exit();
 }
-
-/* questions aléatoires */
-$sql = "SELECT * FROM question WHERE theme = ? ORDER BY RAND() LIMIT 10";
-
-$stmt = mysqli_prepare($dataBaseConnection, $sql);
-mysqli_stmt_bind_param($stmt, "s", $theme);
-mysqli_stmt_execute($stmt);
-
-$result = mysqli_stmt_get_result($stmt);
-
-$questions = [];
-
-while ($row = mysqli_fetch_assoc($result)) {
-    $questions[] = $row;
-}
-
-/* création tentative */
-$_SESSION['warnings'] = 0;
-$date_debut = date("Y-m-d H:i:s");
-
-$sqlTentative = "INSERT INTO tentative (id_utilisateur, date_debut)
-                 VALUES (?, ?)";
-
-$stmtTentative = mysqli_prepare($dataBaseConnection, $sqlTentative);
-mysqli_stmt_bind_param($stmtTentative, "is", $id_user, $date_debut);
-mysqli_stmt_execute($stmtTentative);
-
-$id_tentative = mysqli_insert_id($dataBaseConnection);
 ?>
 
 <!DOCTYPE html>
@@ -53,64 +28,51 @@ $id_tentative = mysqli_insert_id($dataBaseConnection);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz</title>
+    <title>Préparation Quiz</title>
+
+    <!-- CSS global -->
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 
 <body>
 
-<div id="timer"></div>
+<div class="vue-container">
 
-<h2>QCM - Thème : <?php echo htmlspecialchars($theme); ?></h2>
+    <div class="vue-box">
 
-<form action="resultat.php" method="POST">
+        <h1>Préparation du quiz</h1>
 
-<input type="hidden" name="id_tentative" value="<?php echo $id_tentative; ?>">
+        <p>
+            Vous venez de choisir le thème :
+            <span class="vue-theme">
+                <?php echo htmlspecialchars($theme); ?>
+            </span>
+        </p>
 
-<?php
-$index = 1;
+        <p>
+            10 questions vous seront posées sur ce thème.<br>
+            Vous avez environ <b>1 minute par question</b> (10 minutes au total).<br><br>
 
-foreach ($questions as $q) {
-?>
+            Règles du quiz :<br>
+            - Pas de changement d'onglet<br>
+            - Pas de copier/coller<br>
+            - Pas de clic droit
+        </p>
 
-<div class="question">
+        <form id="quizForm" action="startQuiz.php" method="GET">
+            <input type="hidden" name="theme" value="<?php echo htmlspecialchars($theme); ?>">
 
-    <p>
-        <?php echo $index . ". " . htmlspecialchars($q['question']); ?>
-    </p>
+            <button id="startBtn" class="vue-btn" onclick="startQuiz(event)">
+                Commencer
+            </button>
+        </form>
 
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="1">
-        <?php echo htmlspecialchars($q['reponse1']); ?>
-    </label><br>
-
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="2">
-        <?php echo htmlspecialchars($q['reponse2']); ?>
-    </label><br>
-
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="3">
-        <?php echo htmlspecialchars($q['reponse3']); ?>
-    </label><br>
-
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="4">
-        <?php echo htmlspecialchars($q['reponse4']); ?>
-    </label><br>
+    </div>
 
 </div>
 
-<?php
-$index++;
-}
-?>
-
-<button type="submit">Valider le quiz</button>
-
-</form>
-
-<script src="../../assets/js/antiCheat.js"></script>
+<!-- JS -->
+<script src="../../assets/js/quiz.js"></script>
 
 </body>
 </html>
