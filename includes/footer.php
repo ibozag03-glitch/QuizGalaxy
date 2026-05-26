@@ -1,5 +1,5 @@
 <div class="container row border m-auto p-3">
-    <div class="col-3">
+    <div class="col p-3">
         <span class=""><img src="" alt="LogoQG"> <h6 class="">QuizGalaxy</h6></span>
         <div class="card-body">
             QuizGalaxy Info
@@ -12,7 +12,7 @@
             </div>
         </div>
     </div>
-    <div class="col-3">
+    <div class="col p-3">
         <span class=""><h6>Liens rapide</h6></span>
         <div class="card-body">
             <a href="" class="text-decoration-none">Accueil</a><br>
@@ -21,7 +21,7 @@
             <a href="" class="text-decoration-none">Comment ça marche</a>
         </div>
     </div>
-    <div class="col-3">
+    <div class="col p-3">
         <span class=""><h6>Support</h6></span>
         <div class="card-body">
             <a href="" class="text-decoration-none">Centre d'aide</a><br>
@@ -30,7 +30,7 @@
             <a href="" class="text-decoration-none">FAQ</a>
         </div>
     </div>
-    <div class="col-3">
+    <div class="col p-3 overflow-hidden">
         <span class=""><h6>Newsletter</h6></span>
         <div class="card-body">
             <p>Laisser un message</p>

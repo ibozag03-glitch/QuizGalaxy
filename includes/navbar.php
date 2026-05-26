@@ -18,7 +18,7 @@
                     <a class="nav-link" href="http://localhost/QuizGalaxy/pages/quiz/startQuiz.php">Quiz</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link" href="">Categories</a>
+                    <a class="nav-link" href="http://localhost/QuizGalaxy/pages/quiz/categorie.php">Categories</a>
                     </li>
                     <li class="nav-item">
                     <a class="nav-link" href="">Classements</a>

@@ -19,42 +19,40 @@
     background-color: #f8f9fa;
 } */
 
-.homeInfo{
+.homeCategories {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
     width: 100%;
-    margin: auto;
-}
-.homeInfo span{
-    border-radius: 15px;
-    height: 180px;
-    text-align: center;
+    overflow: hidden;
+    border: solid 2px black;
+    border-radius: 10px;
 }
 
-.homeCategories{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    width: 100%;
-    margin: auto;
+.block {
+    display: inline-flex;
+    gap: 2rem;
+    white-space: nowrap;
+    animation: loop 15s linear infinite;
 }
-.homeCategories .Element{
-    border-radius: 15px;
-    /* height: 180px; */
-    padding: auto;
-    animation: loop 30s linear infinite alternate;
-}
-.homeCategories:hover {
-    animation-play-state: paused;
+
+.Element {
+    color: #f9fafb;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #2563eb;
 }
 
 
 /*-- CSS pour Animations --*/
-@keyframes loop{
-    0%{ transform: translateX(9%); }
-    100%{ transform:translateX(-500%);}
-    
+@keyframes loop {
+    from {
+        transform: translateX(1.5%);
+    }
+    to {
+        transform: translateX(-100%);
+    }
 }
 /*-- Fin CSS Animations --*/
 

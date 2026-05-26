@@ -35,16 +35,16 @@ $theme = recupTheme();
     <div class="container border">
 
         <!-- Presentation QG -->
-        <section class="d-grid border col-9 m-auto p-3">
+        <section class="d-grid col-9 m-auto p-3">
             <h3 class="ms-5">Bonjour <?php echo $userPrenom ?? "et bien venu sur QuizGalaxy" ?></h3>
-            <div class="border border-dark overflow-hidden m-auto text-center col-8 p-3">
+            <div class="overflow-hidden m-auto col p-3">
                 <img src="" alt="LogoQG">
-                <h5>QuizGalaxy</h5>
+                <h5 class="text-center">QuizGalaxy</h5>
                 <p class="m-auto">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p><br>
                 <?php if(isset($login) && $login): ?>
-                    <h5>Prêt à tester vos connaissances ?</h5>
+                    <h5 class="text-center">Prêt à tester vos connaissances ?</h5>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                    <a href="pages/quiz/indexQuiz.php" class="btn btn-primary text-decoration-none">Commencer un Quiz</a>
+                    <a href="pages/quiz/categorie.php" class="btn btn-primary text-decoration-none">Commencer un Quiz</a>
                     <a href="pages/quiz/catgorieQuiz.php" class="btn btn-secondary">Découvrire les catégories</a>
                 <?php else: ?>
                     <a href="pages/auth/register.php" class="btn btn-success">S'inscrire</a>
@@ -54,7 +54,7 @@ $theme = recupTheme();
         </section>
         
         <!-- Quiz -->
-        <section class="row border col-9 m-auto">
+        <section class="row col-9 m-auto">
             <?php foreach($theme as $themes): ?>
             <div class="col-md-6 col-lg-4 mb-3 p-2">
                 <div class="card shadow h-100">
@@ -80,20 +80,32 @@ $theme = recupTheme();
         </section>
         
         <!-- Presentation Quiz catégoire -->
-        <section class="d-grid border col-9 m-auto p-3">
-            <span class="m-auto text-center">
-                <h5 class="mt-3">Explorez nos catégories</h5>
+        <section class="d-grid col-9 m-auto p-3">
+            <span class="m-auto">
+                <h5 class="mt-3 text-center">Explorez nos catégories</h5>
                 <p class="mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
             </span>
-            <div class="border border-dark homeCategories gap-3">
-                <span class="row-6 border Element btn">⚽ Sport</span>
-                <span class="row-6 border Element btn">🎬 Cinéma</span>
-                <span class="row-6 border Element btn">🎵 Musique</span>
-                <span class="row-6 border Element btn">💻 Technologie</span>
-                <span class="row-6 border Element btn">🌍 Culture générale</span>
-                <span class="row-6 border Element btn">📜 Histoire</span>
-                <span class="row-6 border Element btn">🔬 Sciences</span>
-                <span class="row-6 border Element btn">🗺️ Géographie</span>
+            <div class="homeCategories gap-3">
+                <div class="block gap-3">
+                    <span class="row-6 border Element btn">⚽ Sport</span>
+                    <span class="row-6 border Element btn">🎬 Cinéma</span>
+                    <span class="row-6 border Element btn">🎵 Musique</span>
+                    <span class="row-6 border Element btn">💻 Technologie</span>
+                    <span class="row-6 border Element btn">🌍 Culture générale</span>
+                    <span class="row-6 border Element btn">📜 Histoire</span>
+                    <span class="row-6 border Element btn">🔬 Sciences</span>
+                    <span class="row-6 border Element btn">🗺️ Géographie</span>
+                </div>
+                <div class="block gap-3">
+                    <span class="row-6 border Element btn">⚽ Sport</span>
+                    <span class="row-6 border Element btn">🎬 Cinéma</span>
+                    <span class="row-6 border Element btn">🎵 Musique</span>
+                    <span class="row-6 border Element btn">💻 Technologie</span>
+                    <span class="row-6 border Element btn">🌍 Culture générale</span>
+                    <span class="row-6 border Element btn">📜 Histoire</span>
+                    <span class="row-6 border Element btn">🔬 Sciences</span>
+                    <span class="row-6 border Element btn">🗺️ Géographie</span>
+                </div>
             </div>
         </section>
     </div>
