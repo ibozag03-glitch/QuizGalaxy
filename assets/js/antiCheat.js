@@ -4,7 +4,7 @@ function alerte(type) {
 
     var xhr = new XMLHttpRequest();
 
-    xhr.open("POST", "../../pages/quiz/antiCheatService.php", true);
+    xhr.open("POST", "/pages/quiz/antiCheatService.php", true);
     xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
 
     xhr.onreadystatechange = function () {
@@ -112,7 +112,8 @@ function timer() {
 
 /* lancement automatique */
 
-window.onload = function () {
+document.addEventListener("click", function init() {
     fullscreen();
     timer();
-};
+    document.removeEventListener("click", init);
+});

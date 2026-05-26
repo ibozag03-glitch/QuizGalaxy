@@ -1,19 +1,24 @@
 <?php
 include "../../config/dataBase.php";
+?>
+<?php
 session_start();
 
 /* sécurité login */
+
 if (!isset($_SESSION['id_utilisateur'])) {
     header("Location: ../auth/login.php");
     exit();
 }
 
 /* récupération du thème */
+
 $theme = $_GET['theme'] ?? '';
 
 /* sécurité simple */
+
 if ($theme == '') {
-    header("Location: ../../index.php");
+    header("Location: categorie.php");
     exit();
 }
 ?>
@@ -67,7 +72,7 @@ if ($theme == '') {
 </div>
 
 <!-- JS -->
-<script src="../../assets/js/vueQuiz.js"></script>
+<script src="../../assets/js/quiz.js"></script>
 
 </body>
 </html>

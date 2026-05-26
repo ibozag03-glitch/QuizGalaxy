@@ -3,7 +3,8 @@ session_start();
 include("../../config/dataBase.php");
 global $dataBaseConnection;
 
-// sécurité admin
+/* sécurité admin */
+
 if (!isset($_SESSION['role']) || $_SESSION['role'] != "admin") {
     header("Location: ../../index.php");
     exit();
@@ -11,16 +12,51 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != "admin") {
 
 $message = "";
 
+/* SUPPRESSION QUESTION */
+
+if (isset($_GET['delete'])) {
+
+    $id_question = intval($_GET['delete']);
+
+    $sql = "DELETE FROM question WHERE id_question = ?";
+    $stmt = mysqli_prepare($dataBaseConnection, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $id_question);
+    mysqli_stmt_execute($stmt);
+
+    header("Location: editQuiz.php");
+    exit();
+}
+
+
+/* SELECTION QUESTION A EDITER */
+
+$questionToEdit = null;
+
+if (isset($_GET['edit'])) {
+
+    $id_question = intval($_GET['edit']);
+
+    $sql = "SELECT * FROM question WHERE id_question = ?";
+    $stmt = mysqli_prepare($dataBaseConnection, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $id_question);
+    mysqli_stmt_execute($stmt);
+
+    $result = mysqli_stmt_get_result($stmt);
+    $questionToEdit = mysqli_fetch_assoc($result);
+}
+
+
 /* MODIFICATION QUESTION */
+
 if (isset($_POST['update'])) {
 
-    $id_question = $_POST['id_question'];
+    $id_question = intval($_POST['id_question']);
     $question = $_POST['question'];
     $r1 = $_POST['reponse1'];
     $r2 = $_POST['reponse2'];
     $r3 = $_POST['reponse3'];
     $r4 = $_POST['reponse4'];
-    $bonne = $_POST['bonne_reponse'];
+    $bonne = intval($_POST['bonne_reponse']);
     $theme = $_POST['theme'];
 
     $sql = "UPDATE question 
@@ -31,7 +67,7 @@ if (isset($_POST['update'])) {
 
     mysqli_stmt_bind_param(
         $stmt,
-        "ssssssii",
+        "sssssisi",
         $question,
         $r1,
         $r2,
@@ -43,9 +79,9 @@ if (isset($_POST['update'])) {
     );
 
     if (mysqli_stmt_execute($stmt)) {
-        $message = "Question modifiée ✔";
+        $message = "Question modifiée avec succès ✔";
     } else {
-        $message = "Erreur modification ❌";
+        $message = "Erreur lors de la modification ❌";
     }
 }
 
@@ -64,7 +100,8 @@ if (isset($_GET['delete'])) {
 }
 
 /* LISTE QUESTIONS */
-$sql = "SELECT * FROM question";
+
+$sql = "SELECT * FROM question ORDER BY id_question DESC";
 $result = mysqli_query($dataBaseConnection, $sql);
 ?>
 
@@ -86,6 +123,56 @@ $result = mysqli_query($dataBaseConnection, $sql);
         <p class="message"><?php echo htmlspecialchars($message); ?></p>
     <?php } ?>
 
+    <!-- FORM EDIT -->
+
+    <?php if ($questionToEdit != null) { ?>
+
+        <h3>Modifier la question</h3>
+
+        <form method="POST" class="form-edit">
+
+            <input type="hidden" name="id_question" value="<?php echo $questionToEdit['id_question']; ?>">
+
+            <label>Question</label>
+            <input type="text" name="question" value="<?php echo htmlspecialchars($questionToEdit['question']); ?>" required>
+
+            <label>Réponse 1</label>
+            <input type="text" name="reponse1" value="<?php echo htmlspecialchars($questionToEdit['reponse1']); ?>" required>
+
+            <label>Réponse 2</label>
+            <input type="text" name="reponse2" value="<?php echo htmlspecialchars($questionToEdit['reponse2']); ?>" required>
+
+            <label>Réponse 3</label>
+            <input type="text" name="reponse3" value="<?php echo htmlspecialchars($questionToEdit['reponse3']); ?>" required>
+
+            <label>Réponse 4</label>
+            <input type="text" name="reponse4" value="<?php echo htmlspecialchars($questionToEdit['reponse4']); ?>" required>
+
+            <label>Bonne réponse (1 à 4)</label>
+            <input type="number" name="bonne_reponse" min="1" max="4"
+                   value="<?php echo $questionToEdit['bonne_reponse']; ?>" required>
+
+            <label>Thème</label>
+            <select name="theme" required>
+
+                <option value="maths" <?php if($questionToEdit['theme']=="maths") echo "selected"; ?>>Maths</option>
+                <option value="culture" <?php if($questionToEdit['theme']=="culture") echo "selected"; ?>>Culture générale</option>
+                <option value="science" <?php if($questionToEdit['theme']=="science") echo "selected"; ?>>Science</option>
+                <option value="sport" <?php if($questionToEdit['theme']=="sport") echo "selected"; ?>>Sport</option>
+
+            </select>
+
+            <button type="submit" name="update">Mettre à jour</button>
+
+        </form>
+
+        <hr>
+
+    <?php } ?>
+
+
+    <!-- TABLE QUESTIONS -->
+
     <table class="table-admin">
 
         <tr>
@@ -100,10 +187,14 @@ $result = mysqli_query($dataBaseConnection, $sql);
             <td><?php echo htmlspecialchars($row['question']); ?></td>
             <td><?php echo htmlspecialchars($row['theme']); ?></td>
             <td>
+
+                <a href="?edit=<?php echo $row['id_question']; ?>">Modifier</a>
+
                 <a href="?delete=<?php echo $row['id_question']; ?>"
                    onclick="return confirm('Supprimer cette question ?')">
                    Supprimer
                 </a>
+
             </td>
         </tr>
 

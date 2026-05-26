@@ -1,4 +1,3 @@
-
 /*-- Debut Formulaires CSS --*/
 .formulaire{
     margin:auto; margin-top: 5%;
@@ -172,35 +171,107 @@ button:hover {
 }
 
 
-/* History page */
+/* HISTORY PAGE */
 
-.history {
-    text-align: center;
-    margin-top: 40px;
-    font-family: Arial;
+.history-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
 }
 
-.history-table {
-    margin: auto;
+/* Conteneur principal */
+.history-page .history {
+    width: 80%;
+    max-width: 900px;
+
+    margin: 80px auto 40px auto;
+
+    background: #ffffff;
+
+    padding: 40px;
+    border-radius: 20px;
+
+    box-shadow: 0px 15px 35px rgba(0,0,0,0.20);
+
+    text-align: center;
+
+    animation: fadeIn 0.8s ease;
+}
+
+/* Titre */
+.history-page h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Tableau */
+.history-page .history-table {
+    width: 100%;
     border-collapse: collapse;
-    width: 70%;
-    background-color: white;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    border-radius: 10px;
+    margin-top: 20px;
+
+    border-radius: 12px;
     overflow: hidden;
 }
 
-.history-table th,
-.history-table td {
-    padding: 12px;
-    border-bottom: 1px solid #eee;
+/* Cellules */
+.history-page .history-table th,
+.history-page .history-table td {
+    padding: 14px;
     text-align: center;
 }
 
-.history-table th {
-    background-color: #f3f4f6;
+/* Header tableau */
+.history-page .history-table th {
+    background: #f3f4f6;
+    color: #333;
 }
 
+/* Lignes */
+.history-page .history-table tr {
+    border-bottom: 1px solid #eee;
+}
+
+/* Hover */
+.history-page .history-table tr:hover {
+    background: #f8f9ff;
+}
+
+/* Texte moyenne */
+.history-page h3 {
+    margin-top: 20px;
+    color: #444;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .history-page .history {
+        width: 95%;
+        padding: 25px;
+    }
+
+}
 
 /* ViewQUIZ */
 
@@ -248,4 +319,217 @@ button:hover {
 
 .vue-btn:hover {
     background-color: #00a3d1;
+}
+
+/* PAGE CATEGORIE */
+
+.categorie-page{
+
+    margin:0;
+    padding:0;
+
+    min-height:100vh;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+}
+
+
+/* Conteneur principal */
+
+.categorie-container{
+
+    width:100%;
+
+    text-align:center;
+
+    padding:80px 20px;
+
+}
+
+
+/* Carte principale */
+
+.categorie-box{
+
+    width:420px;
+    max-width:90%;
+
+    margin:0 auto;
+
+    background:#ffffff;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:
+    0px 15px 35px rgba(0,0,0,0.20);
+
+    animation:fadeIn 0.8s ease;
+
+}
+
+
+/* Titre */
+
+.categorie-box h1{
+
+    color:#333;
+
+    font-size:30px;
+
+    margin-bottom:15px;
+
+}
+
+
+/* Texte */
+
+.categorie-box p{
+
+    color:#666;
+
+    font-size:15px;
+
+    line-height:1.6;
+
+    margin-bottom:30px;
+
+}
+
+
+/* Menu déroulant */
+
+.categorie-box select{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#f3f3f3;
+
+    outline:none;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+
+.categorie-box select:hover{
+
+    background:#ebebeb;
+
+}
+
+
+.categorie-box select:focus{
+
+    border:2px solid #667eea;
+
+}
+
+
+/* Bouton */
+
+.categorie-box button{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.4s;
+
+}
+
+
+/* Animation bouton */
+
+.categorie-box button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0px 10px 20px rgba(0,0,0,0.20);
+
+}
+
+
+.categorie-box button:active{
+
+    transform:scale(0.98);
+
+}
+
+
+/* Animation d'apparition */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.categorie-box{
+
+    width:90%;
+    padding:30px;
+
+}
+
+.categorie-box h1{
+
+    font-size:24px;
+
+}
+
 }

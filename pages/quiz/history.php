@@ -36,8 +36,8 @@ $nb = 0;
     <title>Historique</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-<body>
-
+<body class="history-page">
+<?php include("../../includes/navbar.php"); ?>
     <div class="history">
 
         <h2>Mon historique de quiz</h2>
@@ -57,7 +57,7 @@ $nb = 0;
                 ?>
 
                 <tr>
-                    <td><?php echo htmlspecialchars($row['date_debut']); ?></td>
+                    <td><?php echo htmlspecialchars($row['date_fin']); ?></td>
                     <td><?php echo htmlspecialchars($row['score']); ?>/20</td>
                 </tr>
 
@@ -84,5 +84,5 @@ $nb = 0;
 
     </div>
 
-</body>
+<body class="history-page">
 </html>

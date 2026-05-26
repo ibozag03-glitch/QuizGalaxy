@@ -38,8 +38,8 @@ foreach ($_POST as $key => $value) {
 
     $bonne = $question['bonne_reponse'];
 
-    $estCorrect = ($value == $bonne);
-    $estCorrect = $estCorrect ? 1 : 0;
+    $estCorrect = ($value == $bonne) ? 1: 0;
+   
 
     if ($estCorrect) {
         $score++;
@@ -50,7 +50,9 @@ foreach ($_POST as $key => $value) {
         "question" => $question['question'],
         "user" => $value,
         "correct" => $bonne,
-        "text" => $question["reponse".$value],
+        "text" => (!empty($value) && isset($question["reponse".$value]))
+    ? $question["reponse".$value]
+    : "",
         "correct_text" => $question["reponse".$bonne],
         "isCorrect" => $estCorrect
     ];

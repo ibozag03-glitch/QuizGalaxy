@@ -77,7 +77,7 @@ if ($_SESSION['warnings'] >= 3 || $type === "timeout") {
                 SELECT id_tentative 
                 FROM tentative 
                 WHERE id_utilisateur = ?
-                ORDER BY date_debut DESC 
+                ORDER BY id_tentative DESC 
                 LIMIT 1
             )";
 
