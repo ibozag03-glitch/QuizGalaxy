@@ -15,7 +15,7 @@ $id_user = $_SESSION['id_utilisateur'];
 $theme = $_GET['theme'] ?? '';
 
 if ($theme == '') {
-    header("Location: ../../index.php");
+    header("Location: categorie.php");
     exit();
 }
 
@@ -35,6 +35,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 }
 
 /* création tentative */
+$_SESSION['warnings'] = 0;
 $date_debut = date("Y-m-d H:i:s");
 
 $sqlTentative = "INSERT INTO tentative (id_utilisateur, date_debut)

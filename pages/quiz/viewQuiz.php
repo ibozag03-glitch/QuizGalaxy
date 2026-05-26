@@ -1,4 +1,4 @@
-ViewQuiz_file
+
 <?php
 include "../../config/dataBase.php";
 ?>
@@ -16,7 +16,7 @@ $theme = $_GET['theme'] ?? '';
 
 /* sécurité simple */
 if ($theme == '') {
-    header("Location: ../../index.php");
+    header("Location: categorie.php");
     exit();
 }
 ?>

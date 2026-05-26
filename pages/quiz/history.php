@@ -57,7 +57,7 @@ $nb = 0;
                 ?>
 
                 <tr>
-                    <td><?php echo htmlspecialchars($row['date_debut']); ?></td>
+                    <td><?php echo htmlspecialchars($row['date_fin']); ?></td>
                     <td><?php echo htmlspecialchars($row['score']); ?>/20</td>
                 </tr>
 

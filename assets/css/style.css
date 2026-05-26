@@ -249,3 +249,227 @@ button:hover {
 .vue-btn:hover {
     background-color: #00a3d1;
 }
+
+/* PAGE CATEGORIE */
+
+.categorie-page{
+
+    margin:0;
+    padding:0;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+}
+
+
+/* Conteneur principal */
+
+.categorie-page .categorie-container{
+
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+}
+
+
+/* Carte principale */
+
+.categorie-page .categorie-box{
+
+    width:420px;
+    max-width:90%;
+
+    background:#ffffff;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:
+    0px 15px 35px rgba(0,0,0,0.20);
+
+    animation:fadeIn 0.8s ease;
+
+}
+
+
+/* Titre */
+
+.categorie-page .categorie-box h1{
+
+    color:#333;
+
+    font-size:30px;
+
+    margin-bottom:15px;
+
+}
+
+
+/* Texte */
+
+.categorie-page .categorie-box p{
+
+    color:#666;
+
+    font-size:15px;
+
+    line-height:1.6;
+
+    margin-bottom:30px;
+
+}
+
+
+/* Menu déroulant */
+
+.categorie-page .categorie-box select{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#f3f3f3;
+
+    outline:none;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+
+.categorie-page .categorie-box select:hover{
+
+    background:#ebebeb;
+
+}
+
+
+.categorie-page .categorie-box select:focus{
+
+    border:2px solid #667eea;
+
+}
+
+
+/* Bouton */
+
+.categorie-page .categorie-box button{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.4s;
+
+}
+
+
+/* Animation bouton */
+
+.categorie-page .categorie-box button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0px 10px 20px rgba(0,0,0,0.20);
+
+}
+
+
+.categorie-page .categorie-box button:active{
+
+    transform:scale(0.98);
+
+}
+
+
+/* Animation d'apparition */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.categorie-page .categorie-box{
+
+    width:90%;
+
+    padding:30px;
+
+}
+
+.categorie-page .categorie-box h1{
+
+    font-size:24px;
+
+}
+
+}
