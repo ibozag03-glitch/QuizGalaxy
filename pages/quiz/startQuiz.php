@@ -1,49 +1,87 @@
 <?php
 session_start();
 include("../../config/dataBase.php");
+global $dataBaseConnection;
 
-// sécurité login
+// vérification connexion
 if (!isset($_SESSION['id_utilisateur'])) {
-     header("Location: ../auth/login.php");
-     exit();
- }
-
-$id_user = $_SESSION['id_utilisateur'];
-
-/* récupération thème */
-$theme = $_GET['theme'] ?? '';
-
-if ($theme == '') {
-    header("Location: ../../index.php");
+    header("Location: ../auth/login.php");
     exit();
 }
 
-/* questions aléatoires */
-$sql = "SELECT * FROM question WHERE theme = ? ORDER BY RAND() LIMIT 10";
+$id_user = $_SESSION['id_utilisateur'];
+$id_tentative = $_POST['id_tentative'];
 
-$stmt = mysqli_prepare($dataBaseConnection, $sql);
-mysqli_stmt_bind_param($stmt, "s", $theme);
-mysqli_stmt_execute($stmt);
+$score = 0;
+$total = 10;
+$details = [];
 
-$result = mysqli_stmt_get_result($stmt);
+/* TRAITEMENT DES REPONSES */
 
-$questions = [];
+foreach ($_POST as $key => $value) {
 
-while ($row = mysqli_fetch_assoc($result)) {
-    $questions[] = $row;
+    if ($key == "id_tentative") continue;
+
+    // récupération id question
+    $id_question = str_replace("q", "", $key);
+
+    // récupération question (sécurisé)
+    $sql = "SELECT * FROM question WHERE id_question = ?";
+    $stmt = mysqli_prepare($dataBaseConnection, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $id_question);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+
+    $question = mysqli_fetch_assoc($result);
+
+    if (!$question) continue;
+
+    $bonne = $question['bonne_reponse'];
+
+    $estCorrect = ($value == $bonne) ? 1: 0;
+   
+
+    if ($estCorrect) {
+        $score++;
+    }
+
+    // stockage des détails pour affichage
+    $details[] = [
+        "question" => $question['question'],
+        "user" => $value,
+        "correct" => $bonne,
+        "text" => (!empty($value) && isset($question["reponse".$value]))
+    ? $question["reponse".$value]
+    : "",
+        "correct_text" => $question["reponse".$bonne],
+        "isCorrect" => $estCorrect
+    ];
+
+    /* insertion réponse (sécurisé) */
+    $sqlRep = "INSERT INTO reponse (id_tentative, id_question, reponse_utilisateur, correcte)
+               VALUES (?, ?, ?, ?)";
+
+    $stmtRep = mysqli_prepare($dataBaseConnection, $sqlRep);
+    mysqli_stmt_bind_param($stmtRep, "iiii", $id_tentative, $id_question, $value, $estCorrect);
+
+    mysqli_stmt_execute($stmtRep);
 }
 
-/* création tentative */
-$date_debut = date("Y-m-d H:i:s");
+/* CALCUL NOTE SUR 20 */
 
-$sqlTentative = "INSERT INTO tentative (id_utilisateur, date_debut)
-                 VALUES (?, ?)";
+$note = ($score / $total) * 20;
 
-$stmtTentative = mysqli_prepare($dataBaseConnection, $sqlTentative);
-mysqli_stmt_bind_param($stmtTentative, "is", $id_user, $date_debut);
-mysqli_stmt_execute($stmtTentative);
+/* mise à jour tentative */
+$date_fin = date("Y-m-d H:i:s");
 
-$id_tentative = mysqli_insert_id($dataBaseConnection);
+$sqlUpdate = "UPDATE tentative 
+              SET score = ?, date_fin = ?
+              WHERE id_tentative = ?";
+
+$stmtUpdate = mysqli_prepare($dataBaseConnection, $sqlUpdate);
+mysqli_stmt_bind_param($stmtUpdate, "dsi", $note, $date_fin, $id_tentative);
+mysqli_stmt_execute($stmtUpdate);
+
 ?>
 
 <!DOCTYPE html>
@@ -51,64 +89,34 @@ $id_tentative = mysqli_insert_id($dataBaseConnection);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz</title>
+    <title>Résultat</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-
 <body>
 
-<div id="timer"></div>
+    <div class="result">
 
-<h2>QCM - Thème : <?php echo htmlspecialchars($theme); ?></h2>
+        <h2>Ton score : <?php echo $note; ?>/20</h2>
 
-<form action="resultat.php" method="POST">
+        <h3>Détails :</h3>
 
-<input type="hidden" name="id_tentative" value="<?php echo $id_tentative; ?>">
+        <?php foreach ($details as $d) { ?>
 
-<?php
-$index = 1;
+            <div class="box <?php echo $d['isCorrect'] ? 'ok' : 'bad'; ?>">
 
-foreach ($questions as $q) {
-?>
+                <p><b><?php echo $d['question']; ?></b></p>
 
-<div class="question">
+                <p>Ta réponse : <?php echo $d['text']; ?></p>
 
-    <p>
-        <?php echo $index . ". " . htmlspecialchars($q['question']); ?>
-    </p>
+                <?php if (!$d['isCorrect']) { ?>
+                    <p>Bonne réponse : <?php echo $d['correct_text']; ?></p>
+                <?php } ?>
 
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="1">
-        <?php echo htmlspecialchars($q['reponse1']); ?>
-    </label><br>
+            </div>
 
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="2">
-        <?php echo htmlspecialchars($q['reponse2']); ?>
-    </label><br>
+        <?php } ?>
 
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="3">
-        <?php echo htmlspecialchars($q['reponse3']); ?>
-    </label><br>
-
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="4">
-        <?php echo htmlspecialchars($q['reponse4']); ?>
-    </label><br>
-
-</div>
-
-<?php
-$index++;
-}
-?>
-
-<button type="submit">Valider le quiz</button>
-
-</form>
-
-<script src="../../assets/js/antiCheat.js"></script>
+    </div>
 
 </body>
 </html>
