@@ -93,7 +93,7 @@ if (isset($_POST['submit'])) {
                 <option value="maths">Maths</option>
                 <option value="culture">Culture générale</option>
                 <option value="science">Science</option>
-                <option value="sport">Footballt</option>
+                <option value="sport">Sport</option>
                 <option value="cinema">Cinéma</option>
                 <option value="histoire">Histoire</option>
                 <option value="technologie">Technologie</option>

@@ -3,8 +3,10 @@ include "config/dataBase.php";
 
 session_start();
 
-$login = $_SESSION["login"];
-$userPrenom = $_SESSION["prenom"];
+if(isset($_SESSION['login'])){
+    $login = $_SESSION["login"];
+    $userPrenom = $_SESSION["prenom"];
+}
 
 function recupTheme(){
     global $dataBaseConnection;
@@ -16,7 +18,6 @@ function recupTheme(){
 }
 
 $theme = recupTheme();
-var_dump($theme);
 
 ?>
 
@@ -35,12 +36,12 @@ var_dump($theme);
 
         <!-- Presentation QG -->
         <section class="d-grid border col-9 m-auto p-3">
-            <h3 class="ms-5">Bonjour "<?php echo $userPrenom ?? "User" ?>"</h3>
+            <h3 class="ms-5">Bonjour <?php echo $userPrenom ?? "et bien venu sur QuizGalaxy" ?></h3>
             <div class="border border-dark overflow-hidden m-auto text-center col-8 p-3">
                 <img src="" alt="LogoQG">
                 <h5>QuizGalaxy</h5>
                 <p class="m-auto">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p><br>
-                <?php if($login): ?>
+                <?php if(isset($login) && $login): ?>
                     <h5>Prêt à tester vos connaissances ?</h5>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
                     <a href="pages/quiz/indexQuiz.php" class="btn btn-primary text-decoration-none">Commencer un Quiz</a>
@@ -52,19 +53,19 @@ var_dump($theme);
             </div>
         </section>
         
-        <!-- Quiz d'essaie -->
+        <!-- Quiz -->
         <section class="row border col-9 m-auto">
             <?php foreach($theme as $themes): ?>
-            <div class="col-md-6 col-lg-4 mb-3">
-                <div class="card shadow-lg h-100">
+            <div class="col-md-6 col-lg-4 mb-3 p-2">
+                <div class="card shadow h-100">
                     <div class="card-header">
                         <?php echo $themes["theme"]; ?>
                     </div>
                     <div class="card-body">
-                        <p>Teste tes connaissances en "theme" et vois jusqu'où tu peux aller</p>
+                        <p>Teste tes connaissances en "<?php echo $themes["theme"]; ?>" et vois jusqu'où tu peux aller</p>
                     </div>
                     <div class="card-footer bg-white border-top">
-                        <a href="pages/quiz/viewQuiz.php" class="btn btn-primary btn-sm float-start">Commencer le quiz</a>
+                        <a href="pages/quiz/viewQuiz.php?theme=<?php echo $themes["theme"]; ?>" class="btn btn-primary btn-sm float-start">Commencer le quiz</a>
                         <a href="pages/user/mes-favoris.php" class="btn btn-danger btn-sm float-end"><i class="fa-regular fa-heart"></i></a>
                     </div>
                 </div>

@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="http://localhost/QuizGalaxy/assets/css/style.css">
 
-<?php if($_SESSION["role"] == 'admin'): ?>
+<?php if(isset($_SESSION["role"]) && $_SESSION["role"] == 'admin'): ?>
     <link rel="stylesheet" href="../../assets/css/admin.css">
     <link rel="stylesheet" href="../../assets/css/Dashboard.css">
 <?php endif; ?>

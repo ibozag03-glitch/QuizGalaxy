@@ -1,8 +1,5 @@
-ViewQuiz_file
 <?php
 include "../../config/dataBase.php";
-?>
-<?php
 session_start();
 
 /* sécurité login */
