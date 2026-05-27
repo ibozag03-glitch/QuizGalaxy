@@ -517,17 +517,17 @@ button:hover {
 
 @media(max-width:768px){
 
-.categorie-box{
+    .categorie-box{
 
-    width:90%;
-    padding:30px;
+        width:100%;
+        padding:30px;
 
-}
+    }
 
-.categorie-box h1{
+    .categorie-box h1{
 
-    font-size:24px;
+        font-size:24px;
 
-}
+    }
 
 }

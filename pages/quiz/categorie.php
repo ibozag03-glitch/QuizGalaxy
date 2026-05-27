@@ -40,26 +40,18 @@ while($row = mysqli_fetch_assoc($result)){
             <p>Sélectionnez un thème avant de lancer votre QCM</p>
 
             <form action="viewQuiz.php" method="GET">
-
                 <select name="theme" required>
-
                     <option value=""> Choisir une catégorie </option>
-
+                    
                     <?php foreach($themes as $theme): ?>
-
                     <option value="<?php echo htmlspecialchars($theme); ?>">
                         <?php echo htmlspecialchars($theme); ?>
                     </option>
-                    
                     <?php endforeach; ?>
-                    
+                
                 </select>
-        
                 <br><br>
-        
-                <button type="submit">
-                    Continuer
-                </button>
+                <button type="submit"> Continuer </button>
             </form>
         </div>
     </div>
