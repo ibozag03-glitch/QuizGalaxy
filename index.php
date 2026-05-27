@@ -44,11 +44,15 @@ $theme = recupTheme();
                 <?php if(isset($login) && $login): ?>
                     <h5 class="text-center">Prêt à tester vos connaissances ?</h5>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-                    <a href="pages/quiz/categorie.php" class="btn btn-primary text-decoration-none">Commencer un Quiz</a>
-                    <a href="pages/quiz/catgorieQuiz.php" class="btn btn-secondary">Découvrire les catégories</a>
+                    <div class="text-center">
+                        <a href="pages/quiz/categorie.php" class="btn btn-primary text-decoration-none">Commencer un Quiz</a>
+                        <a href="pages/quiz/catgorieQuiz.php" class="btn btn-secondary">Découvrire les catégories</a>
+                    </div>
                 <?php else: ?>
-                    <a href="pages/auth/register.php" class="btn btn-success">S'inscrire</a>
-                    <a href="pages/auth/login.php" class="btn btn-primary">Se connecter</a>
+                    <div class="text-center">
+                        <a href="pages/auth/register.php" class="btn btn-success">S'inscrire</a>
+                        <a href="pages/auth/login.php" class="btn btn-primary">Se connecter</a>
+                    </div>
                 <?php endif; ?>
             </div>
         </section>
