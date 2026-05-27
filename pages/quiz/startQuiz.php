@@ -5,9 +5,9 @@ global $dataBaseConnection;
 
 // sécurité login
 if (!isset($_SESSION['id_utilisateur'])) {
-     header("Location: ../auth/login.php");
-     exit();
- }
+    header("Location: ../auth/login.php");
+    exit();
+}
 
 $id_user = $_SESSION['id_utilisateur'];
 
@@ -54,61 +54,72 @@ $id_tentative = mysqli_insert_id($dataBaseConnection);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz</title>
+
     <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 
-<body>
+<body class="start-page">
 
-<div id="timer"></div>
+<?php include("../../includes/navbar.php"); ?>
 
-<h2>QCM - Thème : <?php echo htmlspecialchars($theme); ?></h2>
+<div class="quiz-container">
 
-<form action="resultat.php" method="POST">
+    <div id="timer"></div>
 
-<input type="hidden" name="id_tentative" value="<?php echo $id_tentative; ?>">
+    <h2>QCM - Thème : <?php echo htmlspecialchars($theme); ?></h2>
 
-<?php
-$index = 1;
+    <form action="resultat.php" method="POST">
 
-foreach ($questions as $q) {
-?>
+        <input type="hidden" name="id_tentative" value="<?php echo $id_tentative; ?>">
 
-<div class="question">
+        <?php
+        $index = 1;
 
-    <p>
-        <?php echo $index . ". " . htmlspecialchars($q['question']); ?>
-    </p>
+        foreach ($questions as $q) {
+        ?>
 
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="1">
-        <?php echo htmlspecialchars($q['reponse1']); ?>
-    </label><br>
+        <div class="question">
 
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="2">
-        <?php echo htmlspecialchars($q['reponse2']); ?>
-    </label><br>
+            <p>
+                <?php echo $index . ". " . htmlspecialchars($q['question']); ?>
+            </p>
 
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="3">
-        <?php echo htmlspecialchars($q['reponse3']); ?>
-    </label><br>
+            <div class="reponses">
 
-    <label>
-        <input type="radio" name="q<?php echo $q['id_question']; ?>" value="4">
-        <?php echo htmlspecialchars($q['reponse4']); ?>
-    </label><br>
+                <label>
+                    <input type="radio" name="q<?php echo $q['id_question']; ?>" value="1">
+                    <?php echo htmlspecialchars($q['reponse1']); ?>
+                </label>
+
+                <label>
+                    <input type="radio" name="q<?php echo $q['id_question']; ?>" value="2">
+                    <?php echo htmlspecialchars($q['reponse2']); ?>
+                </label>
+
+                <label>
+                    <input type="radio" name="q<?php echo $q['id_question']; ?>" value="3">
+                    <?php echo htmlspecialchars($q['reponse3']); ?>
+                </label>
+
+                <label>
+                    <input type="radio" name="q<?php echo $q['id_question']; ?>" value="4">
+                    <?php echo htmlspecialchars($q['reponse4']); ?>
+                </label>
+
+            </div>
+
+        </div>
+
+        <?php
+        $index++;
+        }
+        ?>
+
+        <button type="submit">Valider le quiz</button>
+
+    </form>
 
 </div>
-
-<?php
-$index++;
-}
-?>
-
-<button type="submit">Valider le quiz</button>
-
-</form>
 
 <script src="../../assets/js/antiCheat.js"></script>
 
