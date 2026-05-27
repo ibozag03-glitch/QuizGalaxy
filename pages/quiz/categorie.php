@@ -22,69 +22,47 @@ while($row = mysqli_fetch_assoc($result)){
 ?>
 
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Choisir une catégorie</title>
-
-<link rel="stylesheet" href="../../assets/css/style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php include "../../includes/header.php"; ?>
+    <title>QuizGalaxy • Choisir une catégorie</title>
 </head>
+<body>
+    <?php include("../../includes/navbar.php"); ?>
 
-<body class="categorie-page">
-<?php include("../../includes/navbar.php"); ?>
-<div class="categorie-container">
+    <div class="categorie-container">
+        <div class="categorie-box">
 
-<div class="categorie-box">
+            <h1>Choisissez votre thème</h1>
 
-<h1>Choisissez votre thème</h1>
+            <p>Sélectionnez un thème avant de lancer votre QCM</p>
 
-<p>
-Sélectionnez un thème avant de lancer votre QCM
-</p>
+            <form action="viewQuiz.php" method="GET">
 
-<form action="viewQuiz.php" method="GET">
+                <select name="theme" required>
 
-<select name="theme" required>
+                    <option value=""> Choisir une catégorie </option>
 
-<option value="">
-Choisir une catégorie
-</option>
+                    <?php foreach($themes as $theme): ?>
 
-<?php
-foreach($themes as $theme){
-?>
+                    <option value="<?php echo htmlspecialchars($theme); ?>">
+                        <?php echo htmlspecialchars($theme); ?>
+                    </option>
+                    
+                    <?php endforeach; ?>
+                    
+                </select>
+        
+                <br><br>
+        
+                <button type="submit">
+                    Continuer
+                </button>
+            </form>
+        </div>
+    </div>
 
-<option value="<?php echo htmlspecialchars($theme); ?>">
-
-<?php echo htmlspecialchars($theme); ?>
-
-</option>
-
-<?php
-}
-?>
-
-</select>
-
-<br><br>
-
-<button type="submit">
-
-Continuer
-
-</button>
-
-</form>
-
-</div>
-
-</div>
-
-<body class="categorie-page">
-
+</body>
 </html>
