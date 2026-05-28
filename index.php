@@ -29,14 +29,14 @@ $theme = recupTheme();
     <?php include "includes/header.php"; ?>
     <title>QuizGalaxy • Page d'accueil</title>
 </head>
-<body>
+<body id="Accueil">
     <?php include "includes/navbar.php"; ?>
 
     <div class="container border">
 
         <!-- Presentation QG -->
         <section class="d-grid col-9 m-auto p-3">
-            <h3 class="ms-5">Bonjour <?php echo $userPrenom ?? "et bien venu sur QuizGalaxy" ?></h3>
+            <h3>Bonjour <?php echo $userPrenom ?? "et bien venu sur QuizGalaxy" ?></h3>
             <div class="overflow-hidden m-auto col p-3">
                 <img src="" alt="LogoQG">
                 <h5 class="text-center">QuizGalaxy</h5>

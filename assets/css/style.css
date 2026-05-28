@@ -19,6 +19,11 @@
     background-color: #f8f9fa;
 } */
 
+#Accueil{
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+
 .homeCategories {
     display: flex;
     justify-content: space-between;

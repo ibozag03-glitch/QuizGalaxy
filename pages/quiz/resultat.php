@@ -89,8 +89,8 @@ mysqli_stmt_execute($stmtUpdate);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php include ("../../includes/header.php"); ?> 
     <title>Résultat</title>
-    <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body class="result-page">
 <?php include("../../includes/navbar.php"); ?>
@@ -118,5 +118,5 @@ mysqli_stmt_execute($stmtUpdate);
 
     </div>
 
-<body class="result-page">
+</body>
 </html>
