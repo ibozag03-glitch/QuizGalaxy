@@ -60,7 +60,7 @@ $id_tentative = mysqli_insert_id($dataBaseConnection);
 
 <body class="start-page">
 
-<?php include("../../includes/navbar.php"); ?>
+
 
 <div class="quiz-container">
 
