@@ -7,137 +7,257 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     exit();
 }
 
-$nbUsers      = mysqli_fetch_assoc(mysqli_query($dataBaseConnection, "SELECT COUNT(*) as n FROM utilisateur"))['n'];
-$nbQuestions  = mysqli_fetch_assoc(mysqli_query($dataBaseConnection, "SELECT COUNT(*) as n FROM question"))['n'];
-$nbTentatives = mysqli_fetch_assoc(mysqli_query($dataBaseConnection, "SELECT COUNT(*) as n FROM tentative WHERE date_fin IS NOT NULL"))['n'];
-$moyScore     = mysqli_fetch_assoc(mysqli_query($dataBaseConnection, "SELECT ROUND(AVG(score),1) as m FROM tentative WHERE score > 0"))['m'] ?? 0;
+$nbUsers = mysqli_fetch_assoc(
+    mysqli_query($dataBaseConnection, "SELECT COUNT(*) as n FROM utilisateur")
+)['n'];
 
-$lastTentatives = mysqli_query($dataBaseConnection,
-    "SELECT t.score, t.date_debut, u.prenom, u.nom
-     FROM tentative t JOIN utilisateur u ON t.id_utilisateur = u.id_utilisateur
-     WHERE t.date_fin IS NOT NULL
-     ORDER BY t.date_debut DESC LIMIT 8");
+$nbQuestions = mysqli_fetch_assoc(
+    mysqli_query($dataBaseConnection, "SELECT COUNT(*) as n FROM question")
+)['n'];
 
-$parTheme = mysqli_query($dataBaseConnection,
-    "SELECT theme, COUNT(*) as n FROM question GROUP BY theme ORDER BY n DESC");
+$nbQuiz = mysqli_fetch_assoc(
+    mysqli_query($dataBaseConnection, "SELECT COUNT(DISTINCT theme) as n FROM question")
+)['n'];
 
-$lastUsers = mysqli_query($dataBaseConnection,
-    "SELECT prenom, nom, email, role_utilisateur, date_inscription
-     FROM utilisateur ORDER BY date_inscription DESC LIMIT 5");
+$allQuiz = mysqli_query($dataBaseConnection,
+    "SELECT 
+        q.theme,
+        COUNT(*) as nb_questions,
+        MIN(q.date_creation) as date_creation,
+        CONCAT(u.prenom, ' ', u.nom) as createur
+     FROM question q
+     JOIN utilisateur u 
+        ON q.id_utilisateur = u.id_utilisateur
+     GROUP BY q.theme
+     ORDER BY date_creation DESC");
+
+$myQuiz = mysqli_query($dataBaseConnection,
+    "SELECT 
+        theme, 
+        MIN(date_creation) as date_creation
+     FROM question
+     WHERE id_utilisateur = " . (int)$_SESSION['id_utilisateur'] . "
+     GROUP BY theme
+     ORDER BY date_creation DESC");
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <?php  include "../../includes/header.php" ?>
-    <title>QuizGalaxy • Admin Dashboard</title>
+
+    <?php include "../../includes/header.php"; ?>
+
+    <link rel="stylesheet" href="../../assets/css/adminDashboard.css">
+
+    <title>QuizGalaxy • Dashboard Admin</title>
 </head>
+
 <body>
 
-<?php include "../../includes/navbar.php" ?>
+<?php include "../../includes/navbar.php"; ?>
+
 <div class="admin-nav">
-    <span>🛡️ <strong>Administration QuizGalaxy</strong></span>
-    <div>
+    <div class="brand">
+        Quiz<span>Galaxy</span> 🛡️
+    </div>
+
+    <div class="nav-links">
         <a href="../../index.php">← Retour au site</a>
-        &nbsp;|&nbsp;
-        <a href="../auth/logout.php">Déconnexion</a>
+        <a href="../auth/logout.php" style="color:var(--danger);">
+            Déconnexion
+        </a>
     </div>
 </div>
 
-<div class="container">
+<div class="wrap">
 
-    <div class="admin-header">
-        <h2>Dashboard</h2>
-        <small style="color:#6b7280;">Connecté en tant que
-            <strong><?php echo htmlspecialchars($_SESSION['prenom'] ?? ''); ?></strong>
-        </small>
-    </div>
+    <h1 class="page-title">Dashboard</h1>
 
-    <div class="stats-grid">
-        <div class="stat-card">
-            <span class="stat-number"><?php echo $nbUsers; ?></span>
-            <span class="stat-label">👤 Utilisateurs</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-number"><?php echo $nbQuestions; ?></span>
-            <span class="stat-label">❓ Questions</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-number"><?php echo $nbTentatives; ?></span>
-            <span class="stat-label">🎮 Quiz joués</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-number"><?php echo $moyScore; ?>/20</span>
-            <span class="stat-label">📊 Score moyen</span>
-        </div>
-    </div>
+    <p class="page-subtitle">
+        Connecté en tant que
+        <strong>
+            <?php echo htmlspecialchars($_SESSION['prenom'] ?? ''); ?>
+        </strong>
+    </p>
 
-    <div class="actions-rapides">
-        <a href="../quiz/creatQuiz.php" class="btn-action">➕ Ajouter une question</a>
-        <a href="../quiz/editQuiz.php"  class="btn-action">✏️ Gérer les questions</a>
-        <a href="users.php"            class="btn-action">👥 Gérer les utilisateurs</a>
-        <a href="../classement.php"    class="btn-action gris">🏆 Classement</a>
-    </div>
+    <!-- TOUS LES QUIZ -->
+    <p class="section-label">Tous les quiz</p>
 
-    <div class="row g-4">
-        <div class="col-md-7">
-            <div class="bg-white rounded-3 p-4 shadow-sm">
-                <h5 class="fw-bold mb-3">🕑 Dernières tentatives</h5>
-                <?php if (mysqli_num_rows($lastTentatives) === 0): ?>
-                    <p class="text-muted">Aucune tentative pour l'instant.</p>
-                <?php else: ?>
-                <table class="recent-table">
-                    <thead><tr><th>Joueur</th><th>Score</th><th>Date</th></tr></thead>
-                    <tbody>
-                    <?php while ($t = mysqli_fetch_assoc($lastTentatives)): ?>
+    <div class="quiz-table-wrap">
+        <table class="quiz-table">
+
+            <thead>
+                <tr>
+                    <th>Thème du quiz</th>
+                    <th>Créateur</th>
+                    <th>Date de création</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            <?php if (!$allQuiz || mysqli_num_rows($allQuiz) === 0): ?>
+
+                <tr class="empty-row">
+                    <td colspan="3">
+                        Aucun quiz disponible.
+                    </td>
+                </tr>
+
+            <?php else: ?>
+
+                <?php while ($q = mysqli_fetch_assoc($allQuiz)): ?>
+
                     <tr>
-                        <td><?php echo htmlspecialchars($t['prenom'] . ' ' . $t['nom']); ?></td>
-                        <td><strong><?php echo $t['score']; ?>/20</strong></td>
-                        <td><?php echo date('d/m/Y H:i', strtotime($t['date_debut'])); ?></td>
-                    </tr>
-                    <?php endwhile; ?>
-                    </tbody>
-                </table>
-                <?php endif; ?>
-            </div>
-        </div>
 
-        <div class="col-md-5">
-            <div class="bg-white rounded-3 p-4 shadow-sm mb-4">
-                <h5 class="fw-bold mb-3">📚 Questions par thème</h5>
-                <?php while ($t = mysqli_fetch_assoc($parTheme)): ?>
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="badge-theme"><?php echo htmlspecialchars($t['theme']); ?></span>
-                    <strong><?php echo $t['n']; ?> questions</strong>
-                </div>
-                <?php endwhile; ?>
-            </div>
-
-            <div class="bg-white rounded-3 p-4 shadow-sm">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="fw-bold mb-0">👥 Derniers inscrits</h5>
-                    <a href="users.php" class="btn btn-sm btn-outline-primary" style="font-size:.8rem;">Tous voir</a>
-                </div>
-                <table class="recent-table">
-                    <thead><tr><th>Nom</th><th>Rôle</th></tr></thead>
-                    <tbody>
-                    <?php while ($u = mysqli_fetch_assoc($lastUsers)): ?>
-                    <tr>
-                        <td><?php echo htmlspecialchars($u['prenom'] . ' ' . $u['nom']); ?></td>
                         <td>
-                            <span class="badge-theme" style="background:<?php echo $u['role_utilisateur']==='admin'?'#fee2e2;color:#dc2626':'#dcfce7;color:#16a34a'; ?>">
-                                <?php echo $u['role_utilisateur']; ?>
+                            <span class="badge-theme">
+                                <?php echo htmlspecialchars($q['theme']); ?>
                             </span>
                         </td>
+
+                        <td>
+                            <?php echo htmlspecialchars($q['createur']); ?>
+                        </td>
+
+                        <td>
+                            <?php
+                            echo $q['date_creation']
+                                ? date('d/m/Y', strtotime($q['date_creation']))
+                                : '—';
+                            ?>
+                        </td>
+
                     </tr>
-                    <?php endwhile; ?>
-                    </tbody>
-                </table>
+
+                <?php endwhile; ?>
+
+            <?php endif; ?>
+
+            </tbody>
+
+        </table>
+    </div>
+
+    <!-- STATISTIQUES -->
+    <div class="stats-section">
+
+        <p class="section-label">Statistiques</p>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-number">
+                    <?php echo $nbUsers; ?>
+                </span>
+
+                <span class="stat-label">
+                    Utilisateurs inscrits
+                </span>
             </div>
+
+            <div class="stat-card">
+                <span class="stat-number">
+                    <?php echo $nbQuiz; ?>
+                </span>
+
+                <span class="stat-label">
+                    Nombre de quiz
+                </span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-number">
+                    <?php echo $nbQuestions; ?>
+                </span>
+
+                <span class="stat-label">
+                    Nombre de questions
+                </span>
+            </div>
+
         </div>
     </div>
 
+    <!-- ACTIONS -->
+    <div class="actions-row">
+
+        <a href="../quiz/creatQuiz.php" class="btn-action">
+            <span class="icon">➕</span>
+            Ajouter une question
+        </a>
+
+        <a href="../quiz/editQuiz.php" class="btn-action">
+            <span class="icon">🗂️</span>
+            Gérer les quiz
+        </a>
+
+        <a href="users.php" class="btn-action">
+            <span class="icon">👥</span>
+            Gérer les utilisateurs
+        </a>
+
+    </div>
+
+    <!-- MES QUIZ -->
+    <p class="section-label">Quiz que j'ai créés</p>
+
+    <div class="quiz-table-wrap">
+
+        <table class="quiz-table">
+
+            <thead>
+                <tr>
+                    <th>Thème</th>
+                    <th>Date de création</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            <?php if (!$myQuiz || mysqli_num_rows($myQuiz) === 0): ?>
+
+                <tr class="empty-row">
+                    <td colspan="2">
+                        Vous n'avez créé aucun quiz.
+                    </td>
+                </tr>
+
+            <?php else: ?>
+
+                <?php while ($q = mysqli_fetch_assoc($myQuiz)): ?>
+
+                    <tr>
+
+                        <td>
+                            <span class="badge-theme">
+                                <?php echo htmlspecialchars($q['theme']); ?>
+                            </span>
+                        </td>
+
+                        <td>
+                            <?php
+                            echo $q['date_creation']
+                                ? date('d/m/Y', strtotime($q['date_creation']))
+                                : '—';
+                            ?>
+                        </td>
+
+                    </tr>
+
+                <?php endwhile; ?>
+
+            <?php endif; ?>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
 </div>
+
 </body>
 </html>
