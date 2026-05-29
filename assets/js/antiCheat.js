@@ -4,7 +4,7 @@ function alerte(type) {
 
     var xhr = new XMLHttpRequest();
 
-    xhr.open("POST", "/pages/quiz/antiCheatService.php", true);
+    xhr.open("POST", "../../pages/quiz/antiCheatService.php", true);
     xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
 
     xhr.onreadystatechange = function () {

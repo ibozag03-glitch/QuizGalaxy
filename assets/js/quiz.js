@@ -1,4 +1,3 @@
-Quiz_js_file
 // Effet simple avant de lancer le quiz(pour le fichier view)
 
 function startQuiz(event) {

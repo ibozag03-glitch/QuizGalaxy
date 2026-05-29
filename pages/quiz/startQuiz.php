@@ -53,70 +53,42 @@ $id_tentative = mysqli_insert_id($dataBaseConnection);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php include "includes/header.php"; ?>
     <title>Quiz</title>
-
-    <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 
 <body class="start-page">
-
 <div class="quiz-container">
-
     <div id="timer"></div>
-
     <h2>QCM - Thème : <?php echo htmlspecialchars($theme); ?></h2>
-
     <form action="resultat.php" method="POST">
-
         <input type="hidden" name="id_tentative" value="<?php echo $id_tentative; ?>">
-
-        <?php
-        $index = 1;
-
-        foreach ($questions as $q) {
-        ?>
-
+        <?php $index = 1;
+        foreach ($questions as $q) {?>
         <div class="question">
-
-            <p>
-                <?php echo $index . ". " . htmlspecialchars($q['question']); ?>
-            </p>
-
+            <p><?php echo $index . ". " . htmlspecialchars($q['question']); ?></p>
             <div class="reponses">
-
                 <label>
                     <input type="radio" name="q<?php echo $q['id_question']; ?>" value="1">
                     <?php echo htmlspecialchars($q['reponse1']); ?>
                 </label>
-
                 <label>
                     <input type="radio" name="q<?php echo $q['id_question']; ?>" value="2">
                     <?php echo htmlspecialchars($q['reponse2']); ?>
                 </label>
-
                 <label>
                     <input type="radio" name="q<?php echo $q['id_question']; ?>" value="3">
                     <?php echo htmlspecialchars($q['reponse3']); ?>
                 </label>
-
                 <label>
                     <input type="radio" name="q<?php echo $q['id_question']; ?>" value="4">
                     <?php echo htmlspecialchars($q['reponse4']); ?>
                 </label>
-
             </div>
-
         </div>
-
-        <?php
-        $index++;
-        }
-        ?>
-
+        <?php $index++;}?>
         <button type="submit">Valider le quiz</button>
-
     </form>
-
 </div>
 
 <script src="../../assets/js/antiCheat.js"></script>
