@@ -21,7 +21,7 @@
                     <a class="nav-link" href="http://localhost/QuizGalaxy/pages/quiz/categorie.php">Categories</a>
                     </li>
                     <li class="nav-item">
-                    <a class="nav-link" href="">Classements</a>
+                    <a class="nav-link" href="http://localhost/QuizGalaxy/pages/quiz/history.php">Historique</a>
                     </li>
                 </ul>
                 <div class="btn-group dropstart me-5">

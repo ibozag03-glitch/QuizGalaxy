@@ -97,7 +97,7 @@ mysqli_stmt_execute($stmtUpdate);
     <div class="result">
 
         <h2>Ton score : <?php echo $note; ?>/20</h2>
-        
+        <a href="../../index.php" class="text-decoration-none">Retourner à la pages d'accueil</a>
 
         <h3>Détails :</h3>
 
