@@ -12,7 +12,7 @@
             <div class="offcanvas-body">
                 <ul class="navbar-nav m-auto mb-2 mb-lg-0 d-flex justify-content-around">
                     <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    <a class="nav-link active" aria-current="page" href="http://localhost/QuizGalaxy">Home</a>
                     </li>
                     <li class="nav-item">
                     <a class="nav-link" href="http://localhost/QuizGalaxy/pages/quiz/startQuiz.php">Quiz</a>

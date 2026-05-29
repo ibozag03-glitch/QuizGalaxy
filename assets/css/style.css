@@ -1,8 +1,7 @@
-/*-- Debut Formulaires CSS --*/
+/*-- Debut Formulaires Login & Register CSS --*/
 .formulaire{
     margin:auto; margin-top: 5%;
     width: 555px;
-    border: 1px solid black;
     overflow: hidden;
 }
 /*-- Fin Formulaires CSS --*/
@@ -21,7 +20,19 @@
 
 #Accueil{
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
 }
+
+.hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    overflow: hidden;
+}
+
 
 
 .homeCategories {
@@ -30,7 +41,6 @@
     align-items: center;
     width: 100%;
     overflow: hidden;
-    border: solid 2px black;
     border-radius: 10px;
 }
 
@@ -45,7 +55,7 @@
     color: #f9fafb;
     font-weight: 600;
     padding: 8px 16px;
-    border-radius: 999px;
+    border-radius: 9px;
     background: #2563eb;
 }
 
@@ -60,6 +70,17 @@
     }
 }
 /*-- Fin CSS Animations --*/
+
+/*-- CSS footer --*/
+
+.footer a{
+    color:white;
+}
+.footer a:hover{
+    color:#333;
+}
+
+/*-- Fin CSS footer --*/
 
 /*-- Fin Page d'accueil CSS --*/
 

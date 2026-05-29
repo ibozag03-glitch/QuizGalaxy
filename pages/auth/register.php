@@ -70,7 +70,7 @@ function userInfo(string $email){
     $user = mysqli_fetch_assoc($userInscrit);
 
     if($user){
-        $_SESSION['id_user'] = $user['id_utilisateur'];
+        $_SESSION['id_utilisateur'] = $user['id_utilisateur'];
         $_SESSION['nom'] = $user['nom'];
         $_SESSION['prenom'] = $user['prenom'];
         $_SESSION['email'] = $user['email'];
@@ -118,9 +118,10 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
     <?php include "../../includes/header.php" ?>
     <title>QuizGalaxy • Inscription</title>
 </head>
-<body>
+<body id="Accueil">
     <div class="formulaire">
         <form action="register.php" method="POST" class="form-control">
+            <a href="login.php" class="text-decoration-none"><i class="fa-solid fa-arrow-left"></i> Retour</a>
             <h1 class="text-center my-3">Inscription</h1>
 
             <?php if($message !== ''): //   var_dump($message); ?>

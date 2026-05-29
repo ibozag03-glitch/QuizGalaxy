@@ -5,7 +5,8 @@ session_start();
 
 if(isset($_SESSION['login'])){
     $login = $_SESSION["login"];
-    $userPrenom = $_SESSION["prenom"];
+    $userPrenom = "Bonjour ".$_SESSION["prenom"];
+    $userNom = $_SESSION["nom"];
 }
 
 function recupTheme(){
@@ -32,21 +33,20 @@ $theme = recupTheme();
 <body id="Accueil">
     <?php include "includes/navbar.php"; ?>
 
-    <div class="container border">
+    <div class="container">
 
         <!-- Presentation QG -->
         <section class="d-grid col-9 m-auto p-3">
-            <h3>Bonjour <?php echo $userPrenom ?? "et bien venu sur QuizGalaxy" ?></h3>
-            <div class="overflow-hidden m-auto col p-3">
-                <img src="" alt="LogoQG">
-                <h5 class="text-center">QuizGalaxy</h5>
-                <p class="m-auto">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p><br>
+            <h3><?php echo $userPrenom ?? "" ?></h3>
+            <div class="overflow-hidden m-auto col p-3 hero rounded text-center">
+                <h1 class="text-center">QuizGalaxy</h1>
+                <p class="m-auto">Testez vos connaissances et devenez un expert !</p><br>
                 <?php if(isset($login) && $login): ?>
-                    <h5 class="text-center">Prêt à tester vos connaissances ?</h5>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
                     <div class="text-center">
+                        <h5 class="">Prêt à tester vos connaissances ?</h5>
+                        <p class="">Rejoignez des milliers de joueurs qui testent et améliorent leurs connaissances chaque jour sur QuizGalaxy.</p>
                         <a href="pages/quiz/categorie.php" class="btn btn-primary text-decoration-none">Commencer un Quiz</a>
-                        <a href="pages/quiz/catgorieQuiz.php" class="btn btn-secondary">Découvrire les catégories</a>
+                        <a href="pages/user/profil.php" class="btn btn-secondary">Voir mon profil</a>
                     </div>
                 <?php else: ?>
                     <div class="text-center">
@@ -87,7 +87,7 @@ $theme = recupTheme();
         <section class="d-grid col-9 m-auto p-3">
             <span class="m-auto">
                 <h5 class="mt-3 text-center">Explorez nos catégories</h5>
-                <p class="mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                <p class="mb-4">Choisissez votre domaine de prédilection et commencez à apprendre en vous amusant !</p>
             </span>
             <div class="homeCategories gap-3">
                 <div class="block gap-3">

@@ -111,11 +111,12 @@ if(isset($_POST['newMdp'])){
     <link rel="stylesheet" href="http://localhost/QuizGalaxy/assets/css/style.css">
     <title>QuizGalaxy • Mot de passe oublié</title>
 </head>
-<body>
+<body id="Accueil">
 
     <?php if(!$emailOK): ?>
     <div class="formulaire">
         <form action="changePwd.php" method="POST" class="form-control">
+            <a href="login.php"><i class="fa-solid fa-arrow-left"></i>Retour</a>
             <h3 class="text-center my-3">Entrer votre Email</h3>
             
             <?php if($message !== ''): ?>

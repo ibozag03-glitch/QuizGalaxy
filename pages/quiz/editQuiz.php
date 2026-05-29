@@ -110,8 +110,8 @@ $result = mysqli_query($dataBaseConnection, $sql);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion Quiz</title>
-    <link rel="stylesheet" href="../../assets/css/style.css">
+    <?php include "../../includes/header.php" ?>
+    <title>QuizGalaxy • Gestion des Quiz</title>
 </head>
 <body class="admin-page edit-page">
 <?php include("../../includes/navbar.php"); ?>

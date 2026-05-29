@@ -103,10 +103,11 @@ if(isset($_POST['email']) && isset($_POST['mdp'])){
     <?php include "../../includes/header.php" ?>
     <title>QuizGalaxy • Connexion</title>
 </head>
-<body>
+<body id="Accueil">
 
     <div class="formulaire">
         <form action="login.php" method="POST" class="form-control">
+            <a href="../../index.php" class="text-decoration-none"><i class="fa-solid fa-arrow-left"></i> Retour</a>
             <h1 class="text-center my-3">Connexion</h1>
 
             <?php if($message !== ''):?>

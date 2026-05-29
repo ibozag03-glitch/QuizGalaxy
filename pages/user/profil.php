@@ -45,15 +45,15 @@ if(isset($_SESSION["login"])):
     <?php include "../../includes/header.php"; ?>
     <title>Profil Utilisateur</title>
 </head>
-<body>
+<body id="Accueil">
     <?php include "../../includes/navbar.php"; ?>
 
-    <div class="container-fluid py-4">
+    <div class="container-fluid py-4 shadow-lg">
         <div class="row">
             <!-- Visuel du profil -->
             <div class="col-12 col-md-8 offset-md-2 shadow-sm rounded p-2">
                 <!-- Profil -->
-                <div class="d-flex flex-wrap gap-3">
+                <div class="d-flex flex-wrap gap-3 pb-3">
                     <div class="border col-12 col-sm-3 rounded-circle p-0"><img style="width: 100%;" class="rounded-circle shadow" src="../../assets/images/default-avatar-profile-icon.jpg" alt="Photo de Profil"></div>
                     <div class="border-dark flex-grow p-5">
                         <h1 class=""><?php echo $_SESSION["nom"].' '.$_SESSION["prenom"] ; ?></h1>
@@ -61,33 +61,16 @@ if(isset($_SESSION["login"])):
                         <span class="border rounded-2 p-1"><i class="fa-solid fa-envelope"></i> <?php echo $_SESSION["email"] ?></span>
                     </div>
                 </div>
-                <!-- Statistique -->
-                <div class="d-flex justify-content-around flex-wrap my-3 w-100">
-                    <div class="border text-center p-2 flex-grow-1 m-1">
-                        <label class="fw-bold">12</label><p>Annonces Actives</p>
-                    </div>
-                    <div class="border text-center p-2 flex-grow-1 m-1">
-                        <label class="fw-bold">12</label><p>Vente Réalisé</p>
-                    </div>
-                    <div class="border text-center p-2 flex-grow-1 m-1">
-                        <label class="fw-bold">12</label><p>Achat éffectué</p>
-                    </div>
-                    <div class="border text-center p-2 flex-grow-1 m-1">
-                        <label class="fw-bold">12</label><p>Evaluation</p>
-                    </div>
-                </div>
             </div>
         </div>
         <!-- Modification du profil -->
         <div class="row">
             <div class="col-12 col-md-8 offset-md-2 my-5 shadow-sm rounded p-3 p-md-5">
-                <div class="border text-center mb-4 py-4">
+                <div class="text-center mb-4 py-4">
                     <div class="d-flex flex-wrap gap-2 justify-content-center">
-                        <a href="#infoP" class="btn btn-outline-secondary btn-sm">Informations Personnelles</a>
-                        <a href="#mesannonces" class="btn btn-outline-secondary btn-sm">Mes Annonces</a>
-                        <a href="#mesfavoris" class="btn btn-outline-secondary btn-sm">Mes favoris</a>
-                        <a href="#messages" class="btn btn-outline-secondary btn-sm">Messagerie</a>
-                        <a href="#securiter" class="btn btn-outline-secondary btn-sm">Sécurité</a>
+                        <a href="#infoP" class="btn btn-outline-light btn-sm">Informations Personnelles</a>
+                        <a href="#mesfavoris" class="btn btn-outline-light btn-sm">Mes favoris</a>
+                        <a href="#securiter" class="btn btn-outline-light btn-sm">Sécurité</a>
                     </div>
                 </div>
                 <div class="border py-4">
@@ -126,7 +109,7 @@ if(isset($_SESSION["login"])):
                 <div class="border py-4" id="securiter">
                     <h2>Sécurité</h2>
                     <div class="list-group">
-                        <button type="button" class="list-group-item list-group-item-action">Modifier mots de passe</button>
+                        <a href="../auth/changePwd.php" class="list-group-item list-group-item-action">Modifier mots de passe</a>
                         <button type="button" class="list-group-item list-group-item-action">Double authentification</button>
                         <a href="http://10.5.22.194/projet-DevWeb/logout.php" class="list-group-item list-group-item-action">Déconnexion</a>
                     </div>
